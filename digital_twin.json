@@ -1,0 +1,2317 @@
+{
+  "history": [
+    {
+      "ended_at": "2026-12-20T07:07:54+00:00",
+      "event_count": 54,
+      "final_metrics": {
+        "average_risk": 75.9,
+        "conflict_count": 15,
+        "critical_train_count": 2,
+        "network_risk_score": 98,
+        "occupied_platforms": 2,
+        "platform_capacity": 78,
+        "platform_utilization_percent": 3,
+        "total_network_delay_minutes": 98
+      },
+      "simulation_id": "6aecca4a-799c-49fb-b0d8-a2db130e102f",
+      "ticks": 5
+    },
+    {
+      "ended_at": "2026-12-20T07:38:51+00:00",
+      "event_count": 101,
+      "final_metrics": {
+        "average_risk": 74.9,
+        "conflict_count": 0,
+        "critical_train_count": 2,
+        "network_risk_score": 76,
+        "occupied_platforms": 3,
+        "platform_capacity": 78,
+        "platform_utilization_percent": 4,
+        "total_network_delay_minutes": 56
+      },
+      "simulation_id": "8aa5555e-4c6f-44d1-a49c-b01106b4cf2e",
+      "ticks": 34
+    },
+    {
+      "ended_at": "2026-12-20T07:07:42+00:00",
+      "event_count": 44,
+      "final_metrics": {
+        "average_risk": 75.9,
+        "conflict_count": 16,
+        "critical_train_count": 2,
+        "network_risk_score": 98,
+        "occupied_platforms": 2,
+        "platform_capacity": 78,
+        "platform_utilization_percent": 3,
+        "total_network_delay_minutes": 91
+      },
+      "simulation_id": "8cb95e66-4bda-42f6-8be9-dd67cfd3aae2",
+      "ticks": 1
+    }
+  ],
+  "propagated_pairs": [],
+  "state": {
+    "active_alert_ids": [],
+    "alerts": [],
+    "comparisons": {
+      "baseline": {
+        "captured_at": "2026-12-20T07:09:05+00:00",
+        "condition": "NORMAL",
+        "metrics": {
+          "average_risk": 12.0,
+          "conflict_count": 18,
+          "critical_train_count": 0,
+          "network_risk_score": 32,
+          "occupied_platforms": 8,
+          "platform_capacity": 78,
+          "platform_utilization_percent": 10,
+          "total_network_delay_minutes": 0
+        },
+        "outcome_type": "BASELINE_SIMULATED"
+      },
+      "fog_affected": null,
+      "recommendation_estimate": null
+    },
+    "conflicts": [
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-170daad7503c412d4f9c",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12671 and 12674 share an upcoming operational resource (track:Katpadi--Salem) and their estimated arrivals are 1.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 1.0
+        },
+        "explanation": "Trains 12671 and 12674 share an upcoming operational resource (track:Katpadi--Salem) and their estimated arrivals are 1.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Katpadi--Salem",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:23+00:00",
+          "start": "2026-12-20T07:49+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi",
+          "Erode--Salem",
+          "Katpadi--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12671",
+          "12674"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-32c7c15a7912da0ece54",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12671 and 12674 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 1.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 1.0
+        },
+        "explanation": "Trains 12671 and 12674 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 1.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Chennai--Katpadi",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:23+00:00",
+          "start": "2026-12-20T07:49+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi",
+          "Erode--Salem",
+          "Katpadi--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12671",
+          "12674"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-a728c81c7113306435b4",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12671 and 12674 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 1.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 1.0
+        },
+        "explanation": "Trains 12671 and 12674 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 1.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Erode--Salem",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:23+00:00",
+          "start": "2026-12-20T07:49+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi",
+          "Erode--Salem",
+          "Katpadi--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12671",
+          "12674"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-16325ef813fc54a2795b",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12671 and 12675 share an upcoming operational resource (track:Katpadi--Salem) and their estimated arrivals are 1.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 1.0
+        },
+        "explanation": "Trains 12671 and 12675 share an upcoming operational resource (track:Katpadi--Salem) and their estimated arrivals are 1.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Katpadi--Salem",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:23+00:00",
+          "start": "2026-12-20T07:31+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi",
+          "Erode--Salem",
+          "Katpadi--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12671",
+          "12675"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-5ae685c64c6350eed9d6",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12671 and 12675 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 1.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 1.0
+        },
+        "explanation": "Trains 12671 and 12675 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 1.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Chennai--Katpadi",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:23+00:00",
+          "start": "2026-12-20T07:31+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi",
+          "Erode--Salem",
+          "Katpadi--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12671",
+          "12675"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-d29e3d72c72be704d37d",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12671 and 12675 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 1.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 1.0
+        },
+        "explanation": "Trains 12671 and 12675 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 1.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Erode--Salem",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:23+00:00",
+          "start": "2026-12-20T07:31+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi",
+          "Erode--Salem",
+          "Katpadi--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12671",
+          "12675"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-43a3133d55131e8c46a7",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12671 and 12686 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 1.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 1.0
+        },
+        "explanation": "Trains 12671 and 12686 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 1.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Erode--Salem",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:42+00:00",
+          "start": "2026-12-20T08:08+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Erode--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12671",
+          "12686"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-2df8f1718fcc40507c51",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12674 and 12675 share an upcoming operational resource (track:Katpadi--Salem) and their estimated arrivals are 0.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 0.0
+        },
+        "explanation": "Trains 12674 and 12675 share an upcoming operational resource (track:Katpadi--Salem) and their estimated arrivals are 0.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Katpadi--Salem",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:04+00:00",
+          "start": "2026-12-20T07:31+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi",
+          "Coimbatore--Erode",
+          "Erode--Salem",
+          "Katpadi--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12674",
+          "12675"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-34b355dbd81fa101a81f",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12674 and 12675 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 0.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 0.0
+        },
+        "explanation": "Trains 12674 and 12675 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 0.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Erode--Salem",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:04+00:00",
+          "start": "2026-12-20T07:31+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi",
+          "Coimbatore--Erode",
+          "Erode--Salem",
+          "Katpadi--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12674",
+          "12675"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-5a6b1716ae5f02e2766b",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12674 and 12675 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 0.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 0.0
+        },
+        "explanation": "Trains 12674 and 12675 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 0.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Chennai--Katpadi",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:04+00:00",
+          "start": "2026-12-20T07:31+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi",
+          "Coimbatore--Erode",
+          "Erode--Salem",
+          "Katpadi--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12674",
+          "12675"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-f765899571b6482310bb",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12674 and 12675 share an upcoming operational resource (track:Coimbatore--Erode) and their estimated arrivals are 0.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 0.0
+        },
+        "explanation": "Trains 12674 and 12675 share an upcoming operational resource (track:Coimbatore--Erode) and their estimated arrivals are 0.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Coimbatore--Erode",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:04+00:00",
+          "start": "2026-12-20T07:31+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi",
+          "Coimbatore--Erode",
+          "Erode--Salem",
+          "Katpadi--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12674",
+          "12675"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-d947cba9e914436f9dd7",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12674 and 12678 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 3.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 3.0
+        },
+        "explanation": "Trains 12674 and 12678 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 3.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Chennai--Katpadi",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:37+00:00",
+          "start": "2026-12-20T07:49+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12674",
+          "12678"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-3a8b3550438ab0417d2b",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12674 and 12686 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 2.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 2.0
+        },
+        "explanation": "Trains 12674 and 12686 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 2.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Erode--Salem",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:42+00:00",
+          "start": "2026-12-20T07:49+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Erode--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12674",
+          "12686"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-4ebd9a112498ed9500ae",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12675 and 12678 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 3.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 3.0
+        },
+        "explanation": "Trains 12675 and 12678 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 3.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Chennai--Katpadi",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:37+00:00",
+          "start": "2026-12-20T07:31+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Katpadi"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12675",
+          "12678"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-222006a014f537da66c1",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12675 and 12686 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 2.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 2.0
+        },
+        "explanation": "Trains 12675 and 12686 share an upcoming operational resource (track:Erode--Salem) and their estimated arrivals are 2.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Erode--Salem",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:42+00:00",
+          "start": "2026-12-20T07:31+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Erode--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12675",
+          "12686"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-e29031400511d1f96af1",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12688 and 16127 share an upcoming operational resource (track:Chennai--Villupuram) and their estimated arrivals are 1.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 1.0
+        },
+        "explanation": "Trains 12688 and 16127 share an upcoming operational resource (track:Chennai--Villupuram) and their estimated arrivals are 1.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Chennai--Villupuram",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:20+00:00",
+          "start": "2026-12-20T07:48+00:00"
+        },
+        "severity": "HIGH",
+        "shared_segments": [
+          "Chennai--Villupuram"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12688",
+          "16127"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-56f613a493c66dde299a",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12671 and 12678 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 4.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 4.0
+        },
+        "explanation": "Trains 12671 and 12678 share an upcoming operational resource (track:Chennai--Katpadi) and their estimated arrivals are 4.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Chennai--Katpadi",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:37+00:00",
+          "start": "2026-12-20T08:08+00:00"
+        },
+        "severity": "MEDIUM",
+        "shared_segments": [
+          "Chennai--Katpadi"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12671",
+          "12678"
+        ]
+      },
+      {
+        "category": "TRACK_RESOURCE",
+        "confidence": "HEURISTIC",
+        "conflict_id": "conflict-9be1a1a78bc94b660463",
+        "conflict_type": "POTENTIAL_MOVEMENT_CONFLICT",
+        "description": "Trains 12680 and 12686 share an upcoming operational resource (track:Chennai--Salem) and their estimated arrivals are 5.0 minutes apart.",
+        "estimated_impact": {
+          "affected_train_count": 2,
+          "estimated_arrival_gap_minutes": 5.0
+        },
+        "explanation": "Trains 12680 and 12686 share an upcoming operational resource (track:Chennai--Salem) and their estimated arrivals are 5.0 minutes apart.",
+        "recommended_actions": [
+          "Hold the lower-priority train",
+          "Increase scheduling buffer"
+        ],
+        "resource_id": "track:Chennai--Salem",
+        "scheduled_time_window": {
+          "end": "2026-12-20T08:42+00:00",
+          "start": "2026-12-20T07:28+00:00"
+        },
+        "severity": "MEDIUM",
+        "shared_segments": [
+          "Chennai--Salem"
+        ],
+        "suggested_resolution": "Hold the lower-priority train; Increase scheduling buffer",
+        "train_ids": [
+          "12680",
+          "12686"
+        ]
+      }
+    ],
+    "environment": {
+      "condition": "NORMAL",
+      "fog_intensity": 0,
+      "simulated": true,
+      "speed_limit_kmh": 100,
+      "track_condition": "NORMAL",
+      "visibility_m": 1200,
+      "weather_condition": "CLEAR"
+    },
+    "events": [
+      {
+        "event_id": "67b257a8-1fbc-4f3e-a553-47b9a4682424",
+        "event_type": "SIMULATION_RESET",
+        "message": "Simulation reset to the normal baseline.",
+        "simulated": true,
+        "tick": 0,
+        "timestamp": "2026-12-20T07:09:05+00:00",
+        "train_ids": []
+      }
+    ],
+    "metrics": {
+      "active_train_count": 8,
+      "average_risk": 12.0,
+      "completed_train_count": 0,
+      "conflict_count": 18,
+      "critical_train_count": 0,
+      "delayed_train_count": 0,
+      "network_risk_score": 32,
+      "occupied_platforms": 8,
+      "platform_capacity": 78,
+      "platform_utilization_percent": 10,
+      "total_network_delay_minutes": 0
+    },
+    "network": {
+      "name": "Fog Mode Demonstration Network",
+      "sections": [
+        {
+          "from": "Bengaluru",
+          "occupied_by": null,
+          "section_id": "Bengaluru--Jolarpettai",
+          "to": "Jolarpettai",
+          "travel_minutes": 8
+        },
+        {
+          "from": "Chennai",
+          "occupied_by": null,
+          "section_id": "Chennai--Katpadi",
+          "to": "Katpadi",
+          "travel_minutes": 6
+        },
+        {
+          "from": "Chennai",
+          "occupied_by": null,
+          "section_id": "Chennai--Salem",
+          "to": "Salem",
+          "travel_minutes": 10
+        },
+        {
+          "from": "Chennai",
+          "occupied_by": null,
+          "section_id": "Chennai--Villupuram",
+          "to": "Villupuram",
+          "travel_minutes": 7
+        },
+        {
+          "from": "Coimbatore",
+          "occupied_by": null,
+          "section_id": "Coimbatore--Erode",
+          "to": "Erode",
+          "travel_minutes": 5
+        },
+        {
+          "from": "Coimbatore",
+          "occupied_by": null,
+          "section_id": "Coimbatore--Salem",
+          "to": "Salem",
+          "travel_minutes": 6
+        },
+        {
+          "from": "Coimbatore",
+          "occupied_by": null,
+          "section_id": "Coimbatore--Tiruppur",
+          "to": "Tiruppur",
+          "travel_minutes": 4
+        },
+        {
+          "from": "Erode",
+          "occupied_by": null,
+          "section_id": "Erode--Mangaluru",
+          "to": "Mangaluru",
+          "travel_minutes": 9
+        },
+        {
+          "from": "Erode",
+          "occupied_by": null,
+          "section_id": "Erode--Mettupalayam",
+          "to": "Mettupalayam",
+          "travel_minutes": 6
+        },
+        {
+          "from": "Erode",
+          "occupied_by": null,
+          "section_id": "Erode--Salem",
+          "to": "Salem",
+          "travel_minutes": 5
+        },
+        {
+          "from": "Jolarpettai",
+          "occupied_by": null,
+          "section_id": "Jolarpettai--Katpadi",
+          "to": "Katpadi",
+          "travel_minutes": 5
+        },
+        {
+          "from": "Katpadi",
+          "occupied_by": null,
+          "section_id": "Katpadi--Salem",
+          "to": "Salem",
+          "travel_minutes": 6
+        },
+        {
+          "from": "Madurai",
+          "occupied_by": null,
+          "section_id": "Madurai--Tiruchirappalli",
+          "to": "Tiruchirappalli",
+          "travel_minutes": 6
+        },
+        {
+          "from": "Salem",
+          "occupied_by": null,
+          "section_id": "Salem--Tiruppur",
+          "to": "Tiruppur",
+          "travel_minutes": 5
+        },
+        {
+          "from": "Salem",
+          "occupied_by": null,
+          "section_id": "Salem--Villupuram",
+          "to": "Villupuram",
+          "travel_minutes": 8
+        },
+        {
+          "from": "Tiruchirappalli",
+          "occupied_by": null,
+          "section_id": "Tiruchirappalli--Villupuram",
+          "to": "Villupuram",
+          "travel_minutes": 7
+        }
+      ],
+      "stations": [
+        {
+          "name": "Chennai",
+          "platform_count": 6,
+          "x": 890,
+          "y": 100
+        },
+        {
+          "name": "Katpadi",
+          "platform_count": 6,
+          "x": 730,
+          "y": 210
+        },
+        {
+          "name": "Salem",
+          "platform_count": 6,
+          "x": 560,
+          "y": 355
+        },
+        {
+          "name": "Erode",
+          "platform_count": 6,
+          "x": 435,
+          "y": 460
+        },
+        {
+          "name": "Coimbatore",
+          "platform_count": 6,
+          "x": 300,
+          "y": 555
+        },
+        {
+          "name": "Mettupalayam",
+          "platform_count": 6,
+          "x": 350,
+          "y": 665
+        },
+        {
+          "name": "Jolarpettai",
+          "platform_count": 6,
+          "x": 650,
+          "y": 290
+        },
+        {
+          "name": "Bengaluru",
+          "platform_count": 6,
+          "x": 520,
+          "y": 405
+        },
+        {
+          "name": "Tiruppur",
+          "platform_count": 6,
+          "x": 365,
+          "y": 520
+        },
+        {
+          "name": "Villupuram",
+          "platform_count": 6,
+          "x": 755,
+          "y": 310
+        },
+        {
+          "name": "Madurai",
+          "platform_count": 6,
+          "x": 600,
+          "y": 650
+        },
+        {
+          "name": "Tiruchirappalli",
+          "platform_count": 6,
+          "x": 645,
+          "y": 520
+        },
+        {
+          "name": "Mangaluru",
+          "platform_count": 6,
+          "x": 135,
+          "y": 480
+        }
+      ]
+    },
+    "network_assessment": {
+      "active_trains": 8,
+      "at_risk_trains": 0,
+      "average_delay_minutes": 0.0,
+      "average_risk": 12,
+      "conflict_count": 18,
+      "conflict_heatmap": [
+        {
+          "category": "TRACK_RESOURCE",
+          "count": 1,
+          "severity": "HIGH",
+          "station": "Bengaluru, Chennai",
+          "train_ids": [
+            "12674",
+            "12678"
+          ]
+        },
+        {
+          "category": "TRACK_RESOURCE",
+          "count": 1,
+          "severity": "HIGH",
+          "station": "Bengaluru, Coimbatore",
+          "train_ids": [
+            "12675",
+            "12678"
+          ]
+        },
+        {
+          "category": "TRACK_RESOURCE",
+          "count": 1,
+          "severity": "MEDIUM",
+          "station": "Bengaluru, Mettupalayam",
+          "train_ids": [
+            "12671",
+            "12678"
+          ]
+        },
+        {
+          "category": "TRACK_RESOURCE",
+          "count": 5,
+          "severity": "HIGH",
+          "station": "Chennai, Coimbatore",
+          "train_ids": [
+            "12674",
+            "12675",
+            "12688",
+            "16127"
+          ]
+        },
+        {
+          "category": "TRACK_RESOURCE",
+          "count": 2,
+          "severity": "HIGH",
+          "station": "Chennai, Mangaluru",
+          "train_ids": [
+            "12674",
+            "12680",
+            "12686"
+          ]
+        },
+        {
+          "category": "TRACK_RESOURCE",
+          "count": 3,
+          "severity": "HIGH",
+          "station": "Chennai, Mettupalayam",
+          "train_ids": [
+            "12671",
+            "12674"
+          ]
+        },
+        {
+          "category": "TRACK_RESOURCE",
+          "count": 1,
+          "severity": "HIGH",
+          "station": "Coimbatore, Mangaluru",
+          "train_ids": [
+            "12675",
+            "12686"
+          ]
+        },
+        {
+          "category": "TRACK_RESOURCE",
+          "count": 3,
+          "severity": "HIGH",
+          "station": "Coimbatore, Mettupalayam",
+          "train_ids": [
+            "12671",
+            "12675"
+          ]
+        },
+        {
+          "category": "TRACK_RESOURCE",
+          "count": 1,
+          "severity": "HIGH",
+          "station": "Mangaluru, Mettupalayam",
+          "train_ids": [
+            "12671",
+            "12686"
+          ]
+        }
+      ],
+      "critical_trains": 0,
+      "current_visibility": 1200.0,
+      "delay_propagation": [],
+      "main_risk_contributors": [
+        {
+          "factor": "speed",
+          "total_contribution": 44.0
+        },
+        {
+          "factor": "schedule_buffer",
+          "total_contribution": 16.0
+        },
+        {
+          "factor": "visibility",
+          "total_contribution": 14.4
+        },
+        {
+          "factor": "weather",
+          "total_contribution": 6.4
+        },
+        {
+          "factor": "delay",
+          "total_contribution": 4.0
+        }
+      ],
+      "most_affected_trains": [
+        {
+          "conflict_count": 9,
+          "risk_score": 12,
+          "train_id": "12674"
+        },
+        {
+          "conflict_count": 9,
+          "risk_score": 12,
+          "train_id": "12675"
+        },
+        {
+          "conflict_count": 8,
+          "risk_score": 12,
+          "train_id": "12671"
+        },
+        {
+          "conflict_count": 4,
+          "risk_score": 12,
+          "train_id": "12686"
+        },
+        {
+          "conflict_count": 3,
+          "risk_score": 12,
+          "train_id": "12678"
+        },
+        {
+          "conflict_count": 1,
+          "risk_score": 12,
+          "train_id": "12680"
+        },
+        {
+          "conflict_count": 1,
+          "risk_score": 12,
+          "train_id": "12688"
+        },
+        {
+          "conflict_count": 1,
+          "risk_score": 12,
+          "train_id": "16127"
+        }
+      ],
+      "most_critical_trains": [],
+      "network_conflict_penalty": 20,
+      "network_risk_score": 32,
+      "platform_utilization": [
+        {
+          "peak_concurrent_arrivals": 1,
+          "platform_capacity": 8,
+          "scheduled_arrivals": 1,
+          "station": "Bengaluru",
+          "utilization_percent": 12
+        },
+        {
+          "peak_concurrent_arrivals": 3,
+          "platform_capacity": 8,
+          "scheduled_arrivals": 3,
+          "station": "Chennai",
+          "utilization_percent": 38
+        },
+        {
+          "peak_concurrent_arrivals": 2,
+          "platform_capacity": 8,
+          "scheduled_arrivals": 2,
+          "station": "Coimbatore",
+          "utilization_percent": 25
+        },
+        {
+          "peak_concurrent_arrivals": 1,
+          "platform_capacity": 8,
+          "scheduled_arrivals": 1,
+          "station": "Mangaluru",
+          "utilization_percent": 12
+        },
+        {
+          "peak_concurrent_arrivals": 1,
+          "platform_capacity": 8,
+          "scheduled_arrivals": 1,
+          "station": "Mettupalayam",
+          "utilization_percent": 12
+        }
+      ],
+      "risk_distribution": {
+        "AT RISK": 0,
+        "CRITICAL": 0,
+        "SAFE": 8,
+        "TIGHT": 0
+      },
+      "safe_trains": 8,
+      "tight_trains": 0
+    },
+    "risk_projections": {
+      "disclaimer": "Rule-based projections reuse the weighted risk engine with fixed visibility and weather assumptions. They are not machine-learning predictions or real-world safety forecasts.",
+      "machine_learning": false,
+      "method": "DETERMINISTIC_RULE_BASED",
+      "scenarios": [
+        {
+          "average_risk": 12,
+          "condition": "CURRENT",
+          "conflict_count": 18,
+          "label": "Current conditions",
+          "network_risk_score": 32,
+          "risk_distribution": {
+            "AT RISK": 0,
+            "CRITICAL": 0,
+            "SAFE": 8,
+            "TIGHT": 0
+          },
+          "visibility_m": 1200
+        },
+        {
+          "average_risk": 40,
+          "condition": "MODERATE_FOG",
+          "conflict_count": 18,
+          "label": "Moderate fog",
+          "network_risk_score": 60,
+          "risk_distribution": {
+            "AT RISK": 0,
+            "CRITICAL": 0,
+            "SAFE": 0,
+            "TIGHT": 8
+          },
+          "visibility_m": 350
+        },
+        {
+          "average_risk": 58,
+          "condition": "DENSE_FOG",
+          "conflict_count": 26,
+          "label": "Dense fog",
+          "network_risk_score": 78,
+          "risk_distribution": {
+            "AT RISK": 8,
+            "CRITICAL": 0,
+            "SAFE": 0,
+            "TIGHT": 0
+          },
+          "visibility_m": 150
+        },
+        {
+          "average_risk": 69,
+          "condition": "EXTREME_FOG",
+          "conflict_count": 26,
+          "label": "Extreme fog",
+          "network_risk_score": 89,
+          "risk_distribution": {
+            "AT RISK": 8,
+            "CRITICAL": 0,
+            "SAFE": 0,
+            "TIGHT": 0
+          },
+          "visibility_m": 70
+        }
+      ],
+      "trains": [
+        {
+          "current_risk": 12,
+          "projections": [
+            {
+              "condition": "CURRENT",
+              "label": "Current conditions",
+              "risk_change": 0,
+              "risk_score": 12,
+              "status": "SAFE",
+              "visibility_m": 1200
+            },
+            {
+              "condition": "MODERATE_FOG",
+              "label": "Moderate fog",
+              "risk_change": 28,
+              "risk_score": 40,
+              "status": "TIGHT",
+              "visibility_m": 350
+            },
+            {
+              "condition": "DENSE_FOG",
+              "label": "Dense fog",
+              "risk_change": 46,
+              "risk_score": 58,
+              "status": "AT RISK",
+              "visibility_m": 150
+            },
+            {
+              "condition": "EXTREME_FOG",
+              "label": "Extreme fog",
+              "risk_change": 57,
+              "risk_score": 69,
+              "status": "AT RISK",
+              "visibility_m": 70
+            }
+          ],
+          "train_id": "12671",
+          "train_name": "Nilgiri Express"
+        },
+        {
+          "current_risk": 12,
+          "projections": [
+            {
+              "condition": "CURRENT",
+              "label": "Current conditions",
+              "risk_change": 0,
+              "risk_score": 12,
+              "status": "SAFE",
+              "visibility_m": 1200
+            },
+            {
+              "condition": "MODERATE_FOG",
+              "label": "Moderate fog",
+              "risk_change": 28,
+              "risk_score": 40,
+              "status": "TIGHT",
+              "visibility_m": 350
+            },
+            {
+              "condition": "DENSE_FOG",
+              "label": "Dense fog",
+              "risk_change": 46,
+              "risk_score": 58,
+              "status": "AT RISK",
+              "visibility_m": 150
+            },
+            {
+              "condition": "EXTREME_FOG",
+              "label": "Extreme fog",
+              "risk_change": 57,
+              "risk_score": 69,
+              "status": "AT RISK",
+              "visibility_m": 70
+            }
+          ],
+          "train_id": "12674",
+          "train_name": "Cheran Express"
+        },
+        {
+          "current_risk": 12,
+          "projections": [
+            {
+              "condition": "CURRENT",
+              "label": "Current conditions",
+              "risk_change": 0,
+              "risk_score": 12,
+              "status": "SAFE",
+              "visibility_m": 1200
+            },
+            {
+              "condition": "MODERATE_FOG",
+              "label": "Moderate fog",
+              "risk_change": 28,
+              "risk_score": 40,
+              "status": "TIGHT",
+              "visibility_m": 350
+            },
+            {
+              "condition": "DENSE_FOG",
+              "label": "Dense fog",
+              "risk_change": 46,
+              "risk_score": 58,
+              "status": "AT RISK",
+              "visibility_m": 150
+            },
+            {
+              "condition": "EXTREME_FOG",
+              "label": "Extreme fog",
+              "risk_change": 57,
+              "risk_score": 69,
+              "status": "AT RISK",
+              "visibility_m": 70
+            }
+          ],
+          "train_id": "12675",
+          "train_name": "Coimbatore Express"
+        },
+        {
+          "current_risk": 12,
+          "projections": [
+            {
+              "condition": "CURRENT",
+              "label": "Current conditions",
+              "risk_change": 0,
+              "risk_score": 12,
+              "status": "SAFE",
+              "visibility_m": 1200
+            },
+            {
+              "condition": "MODERATE_FOG",
+              "label": "Moderate fog",
+              "risk_change": 28,
+              "risk_score": 40,
+              "status": "TIGHT",
+              "visibility_m": 350
+            },
+            {
+              "condition": "DENSE_FOG",
+              "label": "Dense fog",
+              "risk_change": 46,
+              "risk_score": 58,
+              "status": "AT RISK",
+              "visibility_m": 150
+            },
+            {
+              "condition": "EXTREME_FOG",
+              "label": "Extreme fog",
+              "risk_change": 57,
+              "risk_score": 69,
+              "status": "AT RISK",
+              "visibility_m": 70
+            }
+          ],
+          "train_id": "12678",
+          "train_name": "Intercity Express"
+        },
+        {
+          "current_risk": 12,
+          "projections": [
+            {
+              "condition": "CURRENT",
+              "label": "Current conditions",
+              "risk_change": 0,
+              "risk_score": 12,
+              "status": "SAFE",
+              "visibility_m": 1200
+            },
+            {
+              "condition": "MODERATE_FOG",
+              "label": "Moderate fog",
+              "risk_change": 28,
+              "risk_score": 40,
+              "status": "TIGHT",
+              "visibility_m": 350
+            },
+            {
+              "condition": "DENSE_FOG",
+              "label": "Dense fog",
+              "risk_change": 46,
+              "risk_score": 58,
+              "status": "AT RISK",
+              "visibility_m": 150
+            },
+            {
+              "condition": "EXTREME_FOG",
+              "label": "Extreme fog",
+              "risk_change": 57,
+              "risk_score": 69,
+              "status": "AT RISK",
+              "visibility_m": 70
+            }
+          ],
+          "train_id": "12680",
+          "train_name": "Kovai Express"
+        },
+        {
+          "current_risk": 12,
+          "projections": [
+            {
+              "condition": "CURRENT",
+              "label": "Current conditions",
+              "risk_change": 0,
+              "risk_score": 12,
+              "status": "SAFE",
+              "visibility_m": 1200
+            },
+            {
+              "condition": "MODERATE_FOG",
+              "label": "Moderate fog",
+              "risk_change": 28,
+              "risk_score": 40,
+              "status": "TIGHT",
+              "visibility_m": 350
+            },
+            {
+              "condition": "DENSE_FOG",
+              "label": "Dense fog",
+              "risk_change": 46,
+              "risk_score": 58,
+              "status": "AT RISK",
+              "visibility_m": 150
+            },
+            {
+              "condition": "EXTREME_FOG",
+              "label": "Extreme fog",
+              "risk_change": 57,
+              "risk_score": 69,
+              "status": "AT RISK",
+              "visibility_m": 70
+            }
+          ],
+          "train_id": "12686",
+          "train_name": "Mangalore Express"
+        },
+        {
+          "current_risk": 12,
+          "projections": [
+            {
+              "condition": "CURRENT",
+              "label": "Current conditions",
+              "risk_change": 0,
+              "risk_score": 12,
+              "status": "SAFE",
+              "visibility_m": 1200
+            },
+            {
+              "condition": "MODERATE_FOG",
+              "label": "Moderate fog",
+              "risk_change": 28,
+              "risk_score": 40,
+              "status": "TIGHT",
+              "visibility_m": 350
+            },
+            {
+              "condition": "DENSE_FOG",
+              "label": "Dense fog",
+              "risk_change": 46,
+              "risk_score": 58,
+              "status": "AT RISK",
+              "visibility_m": 150
+            },
+            {
+              "condition": "EXTREME_FOG",
+              "label": "Extreme fog",
+              "risk_change": 57,
+              "risk_score": 69,
+              "status": "AT RISK",
+              "visibility_m": 70
+            }
+          ],
+          "train_id": "12688",
+          "train_name": "Dehradun Express"
+        },
+        {
+          "current_risk": 12,
+          "projections": [
+            {
+              "condition": "CURRENT",
+              "label": "Current conditions",
+              "risk_change": 0,
+              "risk_score": 12,
+              "status": "SAFE",
+              "visibility_m": 1200
+            },
+            {
+              "condition": "MODERATE_FOG",
+              "label": "Moderate fog",
+              "risk_change": 28,
+              "risk_score": 40,
+              "status": "TIGHT",
+              "visibility_m": 350
+            },
+            {
+              "condition": "DENSE_FOG",
+              "label": "Dense fog",
+              "risk_change": 46,
+              "risk_score": 58,
+              "status": "AT RISK",
+              "visibility_m": 150
+            },
+            {
+              "condition": "EXTREME_FOG",
+              "label": "Extreme fog",
+              "risk_change": 57,
+              "risk_score": 69,
+              "status": "AT RISK",
+              "visibility_m": 70
+            }
+          ],
+          "train_id": "16127",
+          "train_name": "Guruvayur Express"
+        }
+      ]
+    },
+    "running": false,
+    "simulated": true,
+    "simulation_id": "d10ca106-edc9-4bf5-984f-141750ab8c31",
+    "simulation_speed": 1,
+    "simulation_time": "2026-12-20T07:09:05+00:00",
+    "tick": 0,
+    "trains": [
+      {
+        "current_position": {
+          "progress": 0,
+          "section_id": null,
+          "station": "Chennai"
+        },
+        "current_speed_kmh": 0,
+        "current_station": "Chennai",
+        "delay_minutes": 0,
+        "delay_origin": null,
+        "dwell_remaining_minutes": 0,
+        "estimated_arrival": "2026-12-20T07:31:05+00:00",
+        "fog_intensity": 0,
+        "hold_remaining_minutes": 0,
+        "operational_status": "SAFE",
+        "planned_platform": 1,
+        "platform_assignment": {
+          "platform": 1,
+          "station": "Chennai"
+        },
+        "platform_available": true,
+        "risk_assessment": {
+          "breakdown": [
+            {
+              "contribution": 1.8,
+              "factor": "visibility",
+              "factor_score": 5,
+              "input": "1200 m visibility",
+              "weight": 0.35
+            },
+            {
+              "contribution": 0.5,
+              "factor": "fog_intensity",
+              "factor_score": 5,
+              "input": "0% fog intensity",
+              "weight": 0.1
+            },
+            {
+              "contribution": 5.5,
+              "factor": "speed",
+              "factor_score": 55,
+              "input": "70 km/h",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "delay",
+              "factor_score": 5,
+              "input": "0 min effective delay",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "platform",
+              "factor_score": 10,
+              "input": "Available",
+              "weight": 0.05
+            },
+            {
+              "contribution": 2.0,
+              "factor": "schedule_buffer",
+              "factor_score": 40,
+              "input": "10 min buffer",
+              "weight": 0.05
+            },
+            {
+              "contribution": 0.5,
+              "factor": "track",
+              "factor_score": 5,
+              "input": "Normal",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.8,
+              "factor": "weather",
+              "factor_score": 5,
+              "input": "Clear",
+              "weight": 0.15
+            }
+          ],
+          "recommendation": "Maintain normal operations and routine monitoring.",
+          "risk_score": 12,
+          "status": "SAFE"
+        },
+        "route": [
+          "Chennai",
+          "Katpadi",
+          "Salem",
+          "Erode",
+          "Coimbatore"
+        ],
+        "route_index": 0,
+        "schedule_buffer_minutes": 10,
+        "scheduled_arrival": "2026-12-20T07:31:05+00:00",
+        "section_elapsed_minutes": 0,
+        "section_id": null,
+        "speed": 70,
+        "status": "AT_STATION",
+        "target_speed_kmh": 70,
+        "timestamp": "2026-12-20T07:09:05+00:00",
+        "track_condition": "NORMAL",
+        "train_id": "12675",
+        "train_name": "Coimbatore Express",
+        "visibility": 1200,
+        "weather_condition": "CLEAR"
+      },
+      {
+        "current_position": {
+          "progress": 0,
+          "section_id": null,
+          "station": "Coimbatore"
+        },
+        "current_speed_kmh": 0,
+        "current_station": "Coimbatore",
+        "delay_minutes": 0,
+        "delay_origin": null,
+        "dwell_remaining_minutes": 0,
+        "estimated_arrival": "2026-12-20T07:31:05+00:00",
+        "fog_intensity": 0,
+        "hold_remaining_minutes": 0,
+        "operational_status": "SAFE",
+        "planned_platform": 2,
+        "platform_assignment": {
+          "platform": 2,
+          "station": "Coimbatore"
+        },
+        "platform_available": true,
+        "risk_assessment": {
+          "breakdown": [
+            {
+              "contribution": 1.8,
+              "factor": "visibility",
+              "factor_score": 5,
+              "input": "1200 m visibility",
+              "weight": 0.35
+            },
+            {
+              "contribution": 0.5,
+              "factor": "fog_intensity",
+              "factor_score": 5,
+              "input": "0% fog intensity",
+              "weight": 0.1
+            },
+            {
+              "contribution": 5.5,
+              "factor": "speed",
+              "factor_score": 55,
+              "input": "70 km/h",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "delay",
+              "factor_score": 5,
+              "input": "0 min effective delay",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "platform",
+              "factor_score": 10,
+              "input": "Available",
+              "weight": 0.05
+            },
+            {
+              "contribution": 2.0,
+              "factor": "schedule_buffer",
+              "factor_score": 40,
+              "input": "10 min buffer",
+              "weight": 0.05
+            },
+            {
+              "contribution": 0.5,
+              "factor": "track",
+              "factor_score": 5,
+              "input": "Normal",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.8,
+              "factor": "weather",
+              "factor_score": 5,
+              "input": "Clear",
+              "weight": 0.15
+            }
+          ],
+          "recommendation": "Maintain normal operations and routine monitoring.",
+          "risk_score": 12,
+          "status": "SAFE"
+        },
+        "route": [
+          "Coimbatore",
+          "Erode",
+          "Salem",
+          "Katpadi",
+          "Chennai"
+        ],
+        "route_index": 0,
+        "schedule_buffer_minutes": 10,
+        "scheduled_arrival": "2026-12-20T07:49:05+00:00",
+        "section_elapsed_minutes": 0,
+        "section_id": null,
+        "speed": 70,
+        "status": "AT_STATION",
+        "target_speed_kmh": 70,
+        "timestamp": "2026-12-20T07:09:05+00:00",
+        "track_condition": "NORMAL",
+        "train_id": "12674",
+        "train_name": "Cheran Express",
+        "visibility": 1200,
+        "weather_condition": "CLEAR"
+      },
+      {
+        "current_position": {
+          "progress": 0,
+          "section_id": null,
+          "station": "Chennai"
+        },
+        "current_speed_kmh": 0,
+        "current_station": "Chennai",
+        "delay_minutes": 0,
+        "delay_origin": null,
+        "dwell_remaining_minutes": 0,
+        "estimated_arrival": "2026-12-20T07:32:05+00:00",
+        "fog_intensity": 0,
+        "hold_remaining_minutes": 0,
+        "operational_status": "SAFE",
+        "planned_platform": 3,
+        "platform_assignment": {
+          "platform": 3,
+          "station": "Chennai"
+        },
+        "platform_available": true,
+        "risk_assessment": {
+          "breakdown": [
+            {
+              "contribution": 1.8,
+              "factor": "visibility",
+              "factor_score": 5,
+              "input": "1200 m visibility",
+              "weight": 0.35
+            },
+            {
+              "contribution": 0.5,
+              "factor": "fog_intensity",
+              "factor_score": 5,
+              "input": "0% fog intensity",
+              "weight": 0.1
+            },
+            {
+              "contribution": 5.5,
+              "factor": "speed",
+              "factor_score": 55,
+              "input": "70 km/h",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "delay",
+              "factor_score": 5,
+              "input": "0 min effective delay",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "platform",
+              "factor_score": 10,
+              "input": "Available",
+              "weight": 0.05
+            },
+            {
+              "contribution": 2.0,
+              "factor": "schedule_buffer",
+              "factor_score": 40,
+              "input": "10 min buffer",
+              "weight": 0.05
+            },
+            {
+              "contribution": 0.5,
+              "factor": "track",
+              "factor_score": 5,
+              "input": "Normal",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.8,
+              "factor": "weather",
+              "factor_score": 5,
+              "input": "Clear",
+              "weight": 0.15
+            }
+          ],
+          "recommendation": "Maintain normal operations and routine monitoring.",
+          "risk_score": 12,
+          "status": "SAFE"
+        },
+        "route": [
+          "Chennai",
+          "Katpadi",
+          "Salem",
+          "Erode",
+          "Mettupalayam"
+        ],
+        "route_index": 0,
+        "schedule_buffer_minutes": 10,
+        "scheduled_arrival": "2026-12-20T08:08:05+00:00",
+        "section_elapsed_minutes": 0,
+        "section_id": null,
+        "speed": 70,
+        "status": "AT_STATION",
+        "target_speed_kmh": 70,
+        "timestamp": "2026-12-20T07:09:05+00:00",
+        "track_condition": "NORMAL",
+        "train_id": "12671",
+        "train_name": "Nilgiri Express",
+        "visibility": 1200,
+        "weather_condition": "CLEAR"
+      },
+      {
+        "current_position": {
+          "progress": 0,
+          "section_id": null,
+          "station": "Chennai"
+        },
+        "current_speed_kmh": 0,
+        "current_station": "Chennai",
+        "delay_minutes": 0,
+        "delay_origin": null,
+        "dwell_remaining_minutes": 0,
+        "estimated_arrival": "2026-12-20T07:28:05+00:00",
+        "fog_intensity": 0,
+        "hold_remaining_minutes": 0,
+        "operational_status": "SAFE",
+        "planned_platform": 4,
+        "platform_assignment": {
+          "platform": 4,
+          "station": "Chennai"
+        },
+        "platform_available": true,
+        "risk_assessment": {
+          "breakdown": [
+            {
+              "contribution": 1.8,
+              "factor": "visibility",
+              "factor_score": 5,
+              "input": "1200 m visibility",
+              "weight": 0.35
+            },
+            {
+              "contribution": 0.5,
+              "factor": "fog_intensity",
+              "factor_score": 5,
+              "input": "0% fog intensity",
+              "weight": 0.1
+            },
+            {
+              "contribution": 5.5,
+              "factor": "speed",
+              "factor_score": 55,
+              "input": "70 km/h",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "delay",
+              "factor_score": 5,
+              "input": "0 min effective delay",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "platform",
+              "factor_score": 10,
+              "input": "Available",
+              "weight": 0.05
+            },
+            {
+              "contribution": 2.0,
+              "factor": "schedule_buffer",
+              "factor_score": 40,
+              "input": "10 min buffer",
+              "weight": 0.05
+            },
+            {
+              "contribution": 0.5,
+              "factor": "track",
+              "factor_score": 5,
+              "input": "Normal",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.8,
+              "factor": "weather",
+              "factor_score": 5,
+              "input": "Clear",
+              "weight": 0.15
+            }
+          ],
+          "recommendation": "Maintain normal operations and routine monitoring.",
+          "risk_score": 12,
+          "status": "SAFE"
+        },
+        "route": [
+          "Chennai",
+          "Katpadi",
+          "Jolarpettai",
+          "Bengaluru"
+        ],
+        "route_index": 0,
+        "schedule_buffer_minutes": 10,
+        "scheduled_arrival": "2026-12-20T08:22:05+00:00",
+        "section_elapsed_minutes": 0,
+        "section_id": null,
+        "speed": 70,
+        "status": "AT_STATION",
+        "target_speed_kmh": 70,
+        "timestamp": "2026-12-20T07:09:05+00:00",
+        "track_condition": "NORMAL",
+        "train_id": "12678",
+        "train_name": "Intercity Express",
+        "visibility": 1200,
+        "weather_condition": "CLEAR"
+      },
+      {
+        "current_position": {
+          "progress": 0,
+          "section_id": null,
+          "station": "Coimbatore"
+        },
+        "current_speed_kmh": 0,
+        "current_station": "Coimbatore",
+        "delay_minutes": 0,
+        "delay_origin": null,
+        "dwell_remaining_minutes": 0,
+        "estimated_arrival": "2026-12-20T07:28:05+00:00",
+        "fog_intensity": 0,
+        "hold_remaining_minutes": 0,
+        "operational_status": "SAFE",
+        "planned_platform": 5,
+        "platform_assignment": {
+          "platform": 5,
+          "station": "Coimbatore"
+        },
+        "platform_available": true,
+        "risk_assessment": {
+          "breakdown": [
+            {
+              "contribution": 1.8,
+              "factor": "visibility",
+              "factor_score": 5,
+              "input": "1200 m visibility",
+              "weight": 0.35
+            },
+            {
+              "contribution": 0.5,
+              "factor": "fog_intensity",
+              "factor_score": 5,
+              "input": "0% fog intensity",
+              "weight": 0.1
+            },
+            {
+              "contribution": 5.5,
+              "factor": "speed",
+              "factor_score": 55,
+              "input": "70 km/h",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "delay",
+              "factor_score": 5,
+              "input": "0 min effective delay",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "platform",
+              "factor_score": 10,
+              "input": "Available",
+              "weight": 0.05
+            },
+            {
+              "contribution": 2.0,
+              "factor": "schedule_buffer",
+              "factor_score": 40,
+              "input": "10 min buffer",
+              "weight": 0.05
+            },
+            {
+              "contribution": 0.5,
+              "factor": "track",
+              "factor_score": 5,
+              "input": "Normal",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.8,
+              "factor": "weather",
+              "factor_score": 5,
+              "input": "Clear",
+              "weight": 0.15
+            }
+          ],
+          "recommendation": "Maintain normal operations and routine monitoring.",
+          "risk_score": 12,
+          "status": "SAFE"
+        },
+        "route": [
+          "Coimbatore",
+          "Tiruppur",
+          "Salem",
+          "Chennai"
+        ],
+        "route_index": 0,
+        "schedule_buffer_minutes": 10,
+        "scheduled_arrival": "2026-12-20T07:28:05+00:00",
+        "section_elapsed_minutes": 0,
+        "section_id": null,
+        "speed": 70,
+        "status": "AT_STATION",
+        "target_speed_kmh": 70,
+        "timestamp": "2026-12-20T07:09:05+00:00",
+        "track_condition": "NORMAL",
+        "train_id": "12680",
+        "train_name": "Kovai Express",
+        "visibility": 1200,
+        "weather_condition": "CLEAR"
+      },
+      {
+        "current_position": {
+          "progress": 0,
+          "section_id": null,
+          "station": "Chennai"
+        },
+        "current_speed_kmh": 0,
+        "current_station": "Chennai",
+        "delay_minutes": 0,
+        "delay_origin": null,
+        "dwell_remaining_minutes": 0,
+        "estimated_arrival": "2026-12-20T07:30:05+00:00",
+        "fog_intensity": 0,
+        "hold_remaining_minutes": 0,
+        "operational_status": "SAFE",
+        "planned_platform": 6,
+        "platform_assignment": {
+          "platform": 6,
+          "station": "Chennai"
+        },
+        "platform_available": true,
+        "risk_assessment": {
+          "breakdown": [
+            {
+              "contribution": 1.8,
+              "factor": "visibility",
+              "factor_score": 5,
+              "input": "1200 m visibility",
+              "weight": 0.35
+            },
+            {
+              "contribution": 0.5,
+              "factor": "fog_intensity",
+              "factor_score": 5,
+              "input": "0% fog intensity",
+              "weight": 0.1
+            },
+            {
+              "contribution": 5.5,
+              "factor": "speed",
+              "factor_score": 55,
+              "input": "70 km/h",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "delay",
+              "factor_score": 5,
+              "input": "0 min effective delay",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "platform",
+              "factor_score": 10,
+              "input": "Available",
+              "weight": 0.05
+            },
+            {
+              "contribution": 2.0,
+              "factor": "schedule_buffer",
+              "factor_score": 40,
+              "input": "10 min buffer",
+              "weight": 0.05
+            },
+            {
+              "contribution": 0.5,
+              "factor": "track",
+              "factor_score": 5,
+              "input": "Normal",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.8,
+              "factor": "weather",
+              "factor_score": 5,
+              "input": "Clear",
+              "weight": 0.15
+            }
+          ],
+          "recommendation": "Maintain normal operations and routine monitoring.",
+          "risk_score": 12,
+          "status": "SAFE"
+        },
+        "route": [
+          "Chennai",
+          "Villupuram",
+          "Salem",
+          "Coimbatore"
+        ],
+        "route_index": 0,
+        "schedule_buffer_minutes": 10,
+        "scheduled_arrival": "2026-12-20T07:48:05+00:00",
+        "section_elapsed_minutes": 0,
+        "section_id": null,
+        "speed": 70,
+        "status": "AT_STATION",
+        "target_speed_kmh": 70,
+        "timestamp": "2026-12-20T07:09:05+00:00",
+        "track_condition": "NORMAL",
+        "train_id": "16127",
+        "train_name": "Guruvayur Express",
+        "visibility": 1200,
+        "weather_condition": "CLEAR"
+      },
+      {
+        "current_position": {
+          "progress": 0,
+          "section_id": null,
+          "station": "Madurai"
+        },
+        "current_speed_kmh": 0,
+        "current_station": "Madurai",
+        "delay_minutes": 0,
+        "delay_origin": null,
+        "dwell_remaining_minutes": 0,
+        "estimated_arrival": "2026-12-20T07:29:05+00:00",
+        "fog_intensity": 0,
+        "hold_remaining_minutes": 0,
+        "operational_status": "SAFE",
+        "planned_platform": 1,
+        "platform_assignment": {
+          "platform": 1,
+          "station": "Madurai"
+        },
+        "platform_available": true,
+        "risk_assessment": {
+          "breakdown": [
+            {
+              "contribution": 1.8,
+              "factor": "visibility",
+              "factor_score": 5,
+              "input": "1200 m visibility",
+              "weight": 0.35
+            },
+            {
+              "contribution": 0.5,
+              "factor": "fog_intensity",
+              "factor_score": 5,
+              "input": "0% fog intensity",
+              "weight": 0.1
+            },
+            {
+              "contribution": 5.5,
+              "factor": "speed",
+              "factor_score": 55,
+              "input": "70 km/h",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "delay",
+              "factor_score": 5,
+              "input": "0 min effective delay",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "platform",
+              "factor_score": 10,
+              "input": "Available",
+              "weight": 0.05
+            },
+            {
+              "contribution": 2.0,
+              "factor": "schedule_buffer",
+              "factor_score": 40,
+              "input": "10 min buffer",
+              "weight": 0.05
+            },
+            {
+              "contribution": 0.5,
+              "factor": "track",
+              "factor_score": 5,
+              "input": "Normal",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.8,
+              "factor": "weather",
+              "factor_score": 5,
+              "input": "Clear",
+              "weight": 0.15
+            }
+          ],
+          "recommendation": "Maintain normal operations and routine monitoring.",
+          "risk_score": 12,
+          "status": "SAFE"
+        },
+        "route": [
+          "Madurai",
+          "Tiruchirappalli",
+          "Villupuram",
+          "Chennai"
+        ],
+        "route_index": 0,
+        "schedule_buffer_minutes": 10,
+        "scheduled_arrival": "2026-12-20T08:05:05+00:00",
+        "section_elapsed_minutes": 0,
+        "section_id": null,
+        "speed": 70,
+        "status": "AT_STATION",
+        "target_speed_kmh": 70,
+        "timestamp": "2026-12-20T07:09:05+00:00",
+        "track_condition": "NORMAL",
+        "train_id": "12688",
+        "train_name": "Dehradun Express",
+        "visibility": 1200,
+        "weather_condition": "CLEAR"
+      },
+      {
+        "current_position": {
+          "progress": 0,
+          "section_id": null,
+          "station": "Chennai"
+        },
+        "current_speed_kmh": 0,
+        "current_station": "Chennai",
+        "delay_minutes": 0,
+        "delay_origin": null,
+        "dwell_remaining_minutes": 0,
+        "estimated_arrival": "2026-12-20T07:33:05+00:00",
+        "fog_intensity": 0,
+        "hold_remaining_minutes": 0,
+        "operational_status": "SAFE",
+        "planned_platform": 2,
+        "platform_assignment": {
+          "platform": 2,
+          "station": "Chennai"
+        },
+        "platform_available": true,
+        "risk_assessment": {
+          "breakdown": [
+            {
+              "contribution": 1.8,
+              "factor": "visibility",
+              "factor_score": 5,
+              "input": "1200 m visibility",
+              "weight": 0.35
+            },
+            {
+              "contribution": 0.5,
+              "factor": "fog_intensity",
+              "factor_score": 5,
+              "input": "0% fog intensity",
+              "weight": 0.1
+            },
+            {
+              "contribution": 5.5,
+              "factor": "speed",
+              "factor_score": 55,
+              "input": "70 km/h",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "delay",
+              "factor_score": 5,
+              "input": "0 min effective delay",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.5,
+              "factor": "platform",
+              "factor_score": 10,
+              "input": "Available",
+              "weight": 0.05
+            },
+            {
+              "contribution": 2.0,
+              "factor": "schedule_buffer",
+              "factor_score": 40,
+              "input": "10 min buffer",
+              "weight": 0.05
+            },
+            {
+              "contribution": 0.5,
+              "factor": "track",
+              "factor_score": 5,
+              "input": "Normal",
+              "weight": 0.1
+            },
+            {
+              "contribution": 0.8,
+              "factor": "weather",
+              "factor_score": 5,
+              "input": "Clear",
+              "weight": 0.15
+            }
+          ],
+          "recommendation": "Maintain normal operations and routine monitoring.",
+          "risk_score": 12,
+          "status": "SAFE"
+        },
+        "route": [
+          "Chennai",
+          "Salem",
+          "Erode",
+          "Mangaluru"
+        ],
+        "route_index": 0,
+        "schedule_buffer_minutes": 10,
+        "scheduled_arrival": "2026-12-20T08:27:05+00:00",
+        "section_elapsed_minutes": 0,
+        "section_id": null,
+        "speed": 70,
+        "status": "AT_STATION",
+        "target_speed_kmh": 70,
+        "timestamp": "2026-12-20T07:09:05+00:00",
+        "track_condition": "NORMAL",
+        "train_id": "12686",
+        "train_name": "Mangalore Express",
+        "visibility": 1200,
+        "weather_condition": "CLEAR"
+      }
+    ]
+  }
+}

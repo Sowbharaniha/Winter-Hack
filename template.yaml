@@ -1,0 +1,239 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >-
+  Deployment-ready AWS SAM infrastructure for a future Fog Mode deployment.
+  This template has not been deployed and creates no AWS resources by itself.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 20
+    MemorySize: 256
+    Environment:
+      Variables:
+        FOG_MODE_STORAGE_BACKEND: dynamodb
+        FOG_MODE_DYNAMODB_MODE: aws
+        FOG_MODE_TRAINS_TABLE: !Ref TrainsTable
+        FOG_MODE_ALERTS_TABLE: !Ref AlertsTable
+        FOG_MODE_SCENARIO_HISTORY_TABLE: !Ref ScenarioHistoryTable
+        FOG_MODE_RECOMMENDATIONS_TABLE: !Ref RecommendationsTable
+  Api:
+    Auth:
+      DefaultAuthorizer: AWS_IAM
+
+Resources:
+  RiskAssessmentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.risk_assessment.lambda_handler
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+                - dynamodb:Scan
+              Resource: !GetAtt TrainsTable.Arn
+      Events:
+        RiskAssessment:
+          Type: Api
+          Properties:
+            Path: /risk-assessment
+            Method: post
+
+  TrainConflictDetectionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.train_conflict_detection.lambda_handler
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:Scan
+              Resource: !GetAtt TrainsTable.Arn
+      Events:
+        TrainConflicts:
+          Type: Api
+          Properties:
+            Path: /train-conflicts
+            Method: post
+
+  ScenarioSimulationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.scenario_simulation.lambda_handler
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:Scan
+              Resource: !GetAtt TrainsTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt ScenarioHistoryTable.Arn
+      Events:
+        ScenarioSimulation:
+          Type: Api
+          Properties:
+            Path: /scenario-simulation
+            Method: post
+
+  DecisionRecommendationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.decision_recommendation.lambda_handler
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:Scan
+              Resource: !GetAtt TrainsTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt RecommendationsTable.Arn
+      Events:
+        DecisionRecommendations:
+          Type: Api
+          Properties:
+            Path: /decision-recommendations
+            Method: post
+
+  AlertGenerationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: handlers.alert_generation.lambda_handler
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:Scan
+              Resource:
+                - !GetAtt TrainsTable.Arn
+                - !GetAtt AlertsTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt AlertsTable.Arn
+      Events:
+        AlertGeneration:
+          Type: Api
+          Properties:
+            Path: /alert-generation
+            Method: post
+
+  TrainsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: Trains
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: train_id
+          AttributeType: S
+        - AttributeName: status
+          AttributeType: S
+      KeySchema:
+        - AttributeName: train_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: StatusIndex
+          KeySchema:
+            - AttributeName: status
+              KeyType: HASH
+            - AttributeName: train_id
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  AlertsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: Alerts
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: alert_id
+          AttributeType: S
+        - AttributeName: train_id
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: alert_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: TrainTimestampIndex
+          KeySchema:
+            - AttributeName: train_id
+              KeyType: HASH
+            - AttributeName: timestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  ScenarioHistoryTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: ScenarioHistory
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: scenario_id
+          AttributeType: S
+        - AttributeName: scenario_name
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: scenario_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: ScenarioTimestampIndex
+          KeySchema:
+            - AttributeName: scenario_name
+              KeyType: HASH
+            - AttributeName: timestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  RecommendationsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: Recommendations
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: recommendation_id
+          AttributeType: S
+        - AttributeName: train_id
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: S
+      KeySchema:
+        - AttributeName: recommendation_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: TrainTimestampIndex
+          KeySchema:
+            - AttributeName: train_id
+              KeyType: HASH
+            - AttributeName: timestamp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+Outputs:
+  ApiUrl:
+    Description: IAM-authenticated API Gateway endpoint; not deployed by this project.
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"

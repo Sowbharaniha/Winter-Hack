@@ -1,0 +1,749 @@
+[
+  {
+    "delay_minutes": 0,
+    "destination": "Coimbatore",
+    "estimated_arrival": "2026-12-20T09:13+00:00",
+    "fog_intensity": 100,
+    "humidity": 62,
+    "location": "Salem",
+    "operational_status": "AT RISK",
+    "platform_available": true,
+    "platform_number": 5,
+    "risk_assessment": {
+      "breakdown": [
+        {
+          "contribution": 35.0,
+          "factor": "visibility",
+          "factor_score": 100,
+          "input": "78 m visibility",
+          "weight": 0.35
+        },
+        {
+          "contribution": 10.0,
+          "factor": "fog_intensity",
+          "factor_score": 100,
+          "input": "100% fog intensity",
+          "weight": 0.1
+        },
+        {
+          "contribution": 3.0,
+          "factor": "speed",
+          "factor_score": 30,
+          "input": "41 km/h",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "delay",
+          "factor_score": 5,
+          "input": "0 min effective delay",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "platform",
+          "factor_score": 10,
+          "input": "Available",
+          "weight": 0.05
+        },
+        {
+          "contribution": 2.0,
+          "factor": "schedule_buffer",
+          "factor_score": 40,
+          "input": "10 min buffer",
+          "weight": 0.05
+        },
+        {
+          "contribution": 4.5,
+          "factor": "track",
+          "factor_score": 45,
+          "input": "Damp",
+          "weight": 0.1
+        },
+        {
+          "contribution": 15.0,
+          "factor": "weather",
+          "factor_score": 100,
+          "input": "Heavy Fog",
+          "weight": 0.15
+        }
+      ],
+      "recommendation": "Reduce speed and review the operating plan.",
+      "risk_score": 70,
+      "status": "AT RISK"
+    },
+    "risk_score": 70,
+    "route_stops": [
+      "Chennai",
+      "Katpadi",
+      "Salem",
+      "Erode",
+      "Coimbatore"
+    ],
+    "schedule_buffer_minutes": 10,
+    "scheduled_arrival": "2026-12-20T09:13+00:00",
+    "source": "Chennai",
+    "speed": 41,
+    "status": "AT RISK",
+    "temperature": 5.7,
+    "timestamp": "2026-12-20T07:08:49+00:00",
+    "track_condition": "DAMP",
+    "train_id": "12675",
+    "train_name": "Coimbatore Express",
+    "visibility": 78,
+    "weather_condition": "HEAVY_FOG"
+  },
+  {
+    "delay_minutes": 7,
+    "destination": "Chennai",
+    "estimated_arrival": "2026-12-20T08:38+00:00",
+    "fog_intensity": 61,
+    "humidity": 92,
+    "location": "Coimbatore",
+    "operational_status": "AT RISK",
+    "platform_available": false,
+    "platform_number": 6,
+    "risk_assessment": {
+      "breakdown": [
+        {
+          "contribution": 19.2,
+          "factor": "visibility",
+          "factor_score": 55,
+          "input": "452 m visibility",
+          "weight": 0.35
+        },
+        {
+          "contribution": 6.5,
+          "factor": "fog_intensity",
+          "factor_score": 65,
+          "input": "61% fog intensity",
+          "weight": 0.1
+        },
+        {
+          "contribution": 10.0,
+          "factor": "speed",
+          "factor_score": 100,
+          "input": "96 km/h",
+          "weight": 0.1
+        },
+        {
+          "contribution": 2.0,
+          "factor": "delay",
+          "factor_score": 20,
+          "input": "3 min effective delay",
+          "weight": 0.1
+        },
+        {
+          "contribution": 5.0,
+          "factor": "platform",
+          "factor_score": 100,
+          "input": "Unavailable",
+          "weight": 0.05
+        },
+        {
+          "contribution": 3.5,
+          "factor": "schedule_buffer",
+          "factor_score": 70,
+          "input": "4 min buffer",
+          "weight": 0.05
+        },
+        {
+          "contribution": 0.5,
+          "factor": "track",
+          "factor_score": 5,
+          "input": "Normal",
+          "weight": 0.1
+        },
+        {
+          "contribution": 5.2,
+          "factor": "weather",
+          "factor_score": 35,
+          "input": "Mist",
+          "weight": 0.15
+        }
+      ],
+      "recommendation": "Reduce speed and review the operating plan.",
+      "risk_score": 52,
+      "status": "AT RISK"
+    },
+    "risk_score": 52,
+    "route_stops": [
+      "Coimbatore",
+      "Erode",
+      "Salem",
+      "Katpadi",
+      "Chennai"
+    ],
+    "schedule_buffer_minutes": 4,
+    "scheduled_arrival": "2026-12-20T08:31+00:00",
+    "source": "Coimbatore",
+    "speed": 96,
+    "status": "AT RISK",
+    "temperature": 3.7,
+    "timestamp": "2026-12-20T07:08:49+00:00",
+    "track_condition": "NORMAL",
+    "train_id": "12674",
+    "train_name": "Cheran Express",
+    "visibility": 452,
+    "weather_condition": "MIST"
+  },
+  {
+    "delay_minutes": 0,
+    "destination": "Mettupalayam",
+    "estimated_arrival": "2026-12-20T09:37+00:00",
+    "fog_intensity": 75,
+    "humidity": 73,
+    "location": "Mettupalayam",
+    "operational_status": "TIGHT",
+    "platform_available": true,
+    "platform_number": 6,
+    "risk_assessment": {
+      "breakdown": [
+        {
+          "contribution": 19.2,
+          "factor": "visibility",
+          "factor_score": 55,
+          "input": "327 m visibility",
+          "weight": 0.35
+        },
+        {
+          "contribution": 8.5,
+          "factor": "fog_intensity",
+          "factor_score": 85,
+          "input": "75% fog intensity",
+          "weight": 0.1
+        },
+        {
+          "contribution": 5.5,
+          "factor": "speed",
+          "factor_score": 55,
+          "input": "67 km/h",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "delay",
+          "factor_score": 5,
+          "input": "0 min effective delay",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "platform",
+          "factor_score": 10,
+          "input": "Available",
+          "weight": 0.05
+        },
+        {
+          "contribution": 5.0,
+          "factor": "schedule_buffer",
+          "factor_score": 100,
+          "input": "2 min buffer",
+          "weight": 0.05
+        },
+        {
+          "contribution": 0.5,
+          "factor": "track",
+          "factor_score": 5,
+          "input": "Normal",
+          "weight": 0.1
+        },
+        {
+          "contribution": 5.2,
+          "factor": "weather",
+          "factor_score": 35,
+          "input": "Mist",
+          "weight": 0.15
+        }
+      ],
+      "recommendation": "Maintain the schedule buffer and monitor visibility.",
+      "risk_score": 45,
+      "status": "TIGHT"
+    },
+    "risk_score": 45,
+    "route_stops": [
+      "Chennai",
+      "Katpadi",
+      "Salem",
+      "Erode",
+      "Mettupalayam"
+    ],
+    "schedule_buffer_minutes": 2,
+    "scheduled_arrival": "2026-12-20T09:37+00:00",
+    "source": "Chennai",
+    "speed": 67,
+    "status": "TIGHT",
+    "temperature": 15.5,
+    "timestamp": "2026-12-20T07:08:49+00:00",
+    "track_condition": "NORMAL",
+    "train_id": "12671",
+    "train_name": "Nilgiri Express",
+    "visibility": 327,
+    "weather_condition": "MIST"
+  },
+  {
+    "delay_minutes": 12,
+    "destination": "Bengaluru",
+    "estimated_arrival": "2026-12-20T07:47+00:00",
+    "fog_intensity": 78,
+    "humidity": 80,
+    "location": "Bengaluru",
+    "operational_status": "TIGHT",
+    "platform_available": true,
+    "platform_number": 7,
+    "risk_assessment": {
+      "breakdown": [
+        {
+          "contribution": 19.2,
+          "factor": "visibility",
+          "factor_score": 55,
+          "input": "299 m visibility",
+          "weight": 0.35
+        },
+        {
+          "contribution": 8.5,
+          "factor": "fog_intensity",
+          "factor_score": 85,
+          "input": "78% fog intensity",
+          "weight": 0.1
+        },
+        {
+          "contribution": 5.5,
+          "factor": "speed",
+          "factor_score": 55,
+          "input": "58 km/h",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "delay",
+          "factor_score": 5,
+          "input": "0 min effective delay",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "platform",
+          "factor_score": 10,
+          "input": "Available",
+          "weight": 0.05
+        },
+        {
+          "contribution": 0.8,
+          "factor": "schedule_buffer",
+          "factor_score": 15,
+          "input": "18 min buffer",
+          "weight": 0.05
+        },
+        {
+          "contribution": 0.5,
+          "factor": "track",
+          "factor_score": 5,
+          "input": "Normal",
+          "weight": 0.1
+        },
+        {
+          "contribution": 5.2,
+          "factor": "weather",
+          "factor_score": 35,
+          "input": "Mist",
+          "weight": 0.15
+        }
+      ],
+      "recommendation": "Maintain the schedule buffer and monitor visibility.",
+      "risk_score": 41,
+      "status": "TIGHT"
+    },
+    "risk_score": 41,
+    "route_stops": [
+      "Chennai",
+      "Katpadi",
+      "Jolarpettai",
+      "Bengaluru"
+    ],
+    "schedule_buffer_minutes": 18,
+    "scheduled_arrival": "2026-12-20T07:35+00:00",
+    "source": "Chennai",
+    "speed": 58,
+    "status": "TIGHT",
+    "temperature": 15.4,
+    "timestamp": "2026-12-20T07:08:49+00:00",
+    "track_condition": "NORMAL",
+    "train_id": "12678",
+    "train_name": "Intercity Express",
+    "visibility": 299,
+    "weather_condition": "MIST"
+  },
+  {
+    "delay_minutes": 35,
+    "destination": "Chennai",
+    "estimated_arrival": "2026-12-20T08:20+00:00",
+    "fog_intensity": 0,
+    "humidity": 60,
+    "location": "Chennai",
+    "operational_status": "SAFE",
+    "platform_available": true,
+    "platform_number": 4,
+    "risk_assessment": {
+      "breakdown": [
+        {
+          "contribution": 1.8,
+          "factor": "visibility",
+          "factor_score": 5,
+          "input": "1386 m visibility",
+          "weight": 0.35
+        },
+        {
+          "contribution": 0.5,
+          "factor": "fog_intensity",
+          "factor_score": 5,
+          "input": "0% fog intensity",
+          "weight": 0.1
+        },
+        {
+          "contribution": 5.5,
+          "factor": "speed",
+          "factor_score": 55,
+          "input": "72 km/h",
+          "weight": 0.1
+        },
+        {
+          "contribution": 10.0,
+          "factor": "delay",
+          "factor_score": 100,
+          "input": "32 min effective delay",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "platform",
+          "factor_score": 10,
+          "input": "Available",
+          "weight": 0.05
+        },
+        {
+          "contribution": 3.5,
+          "factor": "schedule_buffer",
+          "factor_score": 70,
+          "input": "3 min buffer",
+          "weight": 0.05
+        },
+        {
+          "contribution": 0.5,
+          "factor": "track",
+          "factor_score": 5,
+          "input": "Normal",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.8,
+          "factor": "weather",
+          "factor_score": 5,
+          "input": "Clear",
+          "weight": 0.15
+        }
+      ],
+      "recommendation": "Maintain normal operations and routine monitoring.",
+      "risk_score": 23,
+      "status": "SAFE"
+    },
+    "risk_score": 23,
+    "route_stops": [
+      "Coimbatore",
+      "Tiruppur",
+      "Salem",
+      "Chennai"
+    ],
+    "schedule_buffer_minutes": 3,
+    "scheduled_arrival": "2026-12-20T07:45+00:00",
+    "source": "Coimbatore",
+    "speed": 72,
+    "status": "SAFE",
+    "temperature": 12.0,
+    "timestamp": "2026-12-20T07:08:49+00:00",
+    "track_condition": "NORMAL",
+    "train_id": "12680",
+    "train_name": "Kovai Express",
+    "visibility": 1386,
+    "weather_condition": "CLEAR"
+  },
+  {
+    "delay_minutes": 3,
+    "destination": "Coimbatore",
+    "estimated_arrival": "2026-12-20T07:50+00:00",
+    "fog_intensity": 54,
+    "humidity": 59,
+    "location": "Chennai",
+    "operational_status": "SAFE",
+    "platform_available": true,
+    "platform_number": 7,
+    "risk_assessment": {
+      "breakdown": [
+        {
+          "contribution": 8.8,
+          "factor": "visibility",
+          "factor_score": 25,
+          "input": "516 m visibility",
+          "weight": 0.35
+        },
+        {
+          "contribution": 6.5,
+          "factor": "fog_intensity",
+          "factor_score": 65,
+          "input": "54% fog intensity",
+          "weight": 0.1
+        },
+        {
+          "contribution": 3.0,
+          "factor": "speed",
+          "factor_score": 30,
+          "input": "44 km/h",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "delay",
+          "factor_score": 5,
+          "input": "0 min effective delay",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "platform",
+          "factor_score": 10,
+          "input": "Available",
+          "weight": 0.05
+        },
+        {
+          "contribution": 0.8,
+          "factor": "schedule_buffer",
+          "factor_score": 15,
+          "input": "18 min buffer",
+          "weight": 0.05
+        },
+        {
+          "contribution": 0.5,
+          "factor": "track",
+          "factor_score": 5,
+          "input": "Normal",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.8,
+          "factor": "weather",
+          "factor_score": 5,
+          "input": "Clear",
+          "weight": 0.15
+        }
+      ],
+      "recommendation": "Maintain normal operations and routine monitoring.",
+      "risk_score": 21,
+      "status": "SAFE"
+    },
+    "risk_score": 21,
+    "route_stops": [
+      "Chennai",
+      "Villupuram",
+      "Salem",
+      "Coimbatore"
+    ],
+    "schedule_buffer_minutes": 18,
+    "scheduled_arrival": "2026-12-20T07:47+00:00",
+    "source": "Chennai",
+    "speed": 44,
+    "status": "SAFE",
+    "temperature": 1.7,
+    "timestamp": "2026-12-20T07:08:49+00:00",
+    "track_condition": "NORMAL",
+    "train_id": "16127",
+    "train_name": "Guruvayur Express",
+    "visibility": 516,
+    "weather_condition": "CLEAR"
+  },
+  {
+    "delay_minutes": 3,
+    "destination": "Chennai",
+    "estimated_arrival": "2026-12-20T09:06+00:00",
+    "fog_intensity": 0,
+    "humidity": 58,
+    "location": "Madurai",
+    "operational_status": "SAFE",
+    "platform_available": true,
+    "platform_number": 5,
+    "risk_assessment": {
+      "breakdown": [
+        {
+          "contribution": 1.8,
+          "factor": "visibility",
+          "factor_score": 5,
+          "input": "1045 m visibility",
+          "weight": 0.35
+        },
+        {
+          "contribution": 0.5,
+          "factor": "fog_intensity",
+          "factor_score": 5,
+          "input": "0% fog intensity",
+          "weight": 0.1
+        },
+        {
+          "contribution": 10.0,
+          "factor": "speed",
+          "factor_score": 100,
+          "input": "99 km/h",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "delay",
+          "factor_score": 5,
+          "input": "1 min effective delay",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "platform",
+          "factor_score": 10,
+          "input": "Available",
+          "weight": 0.05
+        },
+        {
+          "contribution": 5.0,
+          "factor": "schedule_buffer",
+          "factor_score": 100,
+          "input": "2 min buffer",
+          "weight": 0.05
+        },
+        {
+          "contribution": 0.5,
+          "factor": "track",
+          "factor_score": 5,
+          "input": "Normal",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.8,
+          "factor": "weather",
+          "factor_score": 5,
+          "input": "Clear",
+          "weight": 0.15
+        }
+      ],
+      "recommendation": "Maintain normal operations and routine monitoring.",
+      "risk_score": 20,
+      "status": "SAFE"
+    },
+    "risk_score": 20,
+    "route_stops": [
+      "Madurai",
+      "Tiruchirappalli",
+      "Villupuram",
+      "Chennai"
+    ],
+    "schedule_buffer_minutes": 2,
+    "scheduled_arrival": "2026-12-20T09:03+00:00",
+    "source": "Madurai",
+    "speed": 99,
+    "status": "SAFE",
+    "temperature": 14.2,
+    "timestamp": "2026-12-20T07:08:49+00:00",
+    "track_condition": "NORMAL",
+    "train_id": "12688",
+    "train_name": "Dehradun Express",
+    "visibility": 1045,
+    "weather_condition": "CLEAR"
+  },
+  {
+    "delay_minutes": 35,
+    "destination": "Mangaluru",
+    "estimated_arrival": "2026-12-20T08:47+00:00",
+    "fog_intensity": 0,
+    "humidity": 56,
+    "location": "Mangaluru",
+    "operational_status": "SAFE",
+    "platform_available": true,
+    "platform_number": 6,
+    "risk_assessment": {
+      "breakdown": [
+        {
+          "contribution": 1.8,
+          "factor": "visibility",
+          "factor_score": 5,
+          "input": "1197 m visibility",
+          "weight": 0.35
+        },
+        {
+          "contribution": 0.5,
+          "factor": "fog_intensity",
+          "factor_score": 5,
+          "input": "0% fog intensity",
+          "weight": 0.1
+        },
+        {
+          "contribution": 5.5,
+          "factor": "speed",
+          "factor_score": 55,
+          "input": "56 km/h",
+          "weight": 0.1
+        },
+        {
+          "contribution": 7.5,
+          "factor": "delay",
+          "factor_score": 75,
+          "input": "27 min effective delay",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.5,
+          "factor": "platform",
+          "factor_score": 10,
+          "input": "Available",
+          "weight": 0.05
+        },
+        {
+          "contribution": 2.0,
+          "factor": "schedule_buffer",
+          "factor_score": 40,
+          "input": "8 min buffer",
+          "weight": 0.05
+        },
+        {
+          "contribution": 0.5,
+          "factor": "track",
+          "factor_score": 5,
+          "input": "Normal",
+          "weight": 0.1
+        },
+        {
+          "contribution": 0.8,
+          "factor": "weather",
+          "factor_score": 5,
+          "input": "Clear",
+          "weight": 0.15
+        }
+      ],
+      "recommendation": "Maintain normal operations and routine monitoring.",
+      "risk_score": 19,
+      "status": "SAFE"
+    },
+    "risk_score": 19,
+    "route_stops": [
+      "Chennai",
+      "Salem",
+      "Erode",
+      "Mangaluru"
+    ],
+    "schedule_buffer_minutes": 8,
+    "scheduled_arrival": "2026-12-20T08:12+00:00",
+    "source": "Chennai",
+    "speed": 56,
+    "status": "SAFE",
+    "temperature": 4.1,
+    "timestamp": "2026-12-20T07:08:49+00:00",
+    "track_condition": "NORMAL",
+    "train_id": "12686",
+    "train_name": "Mangalore Express",
+    "visibility": 1197,
+    "weather_condition": "CLEAR"
+  }
+]

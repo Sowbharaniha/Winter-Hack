@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d18">
+    <title>FOG MODE | Railway Operations Intelligence</title>
+    <link rel="stylesheet" href="styles.css?v=7">
+    <script src="app.js?v=7" defer></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="icon-train" viewBox="0 0 24 24"><path d="M8 3h8a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path d="M5 13h14M8 7h8M8 17h.01M16 17h.01M8 20l-2 2m10-2 2 2"/></symbol>
+      <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/></symbol>
+      <symbol id="icon-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 4h4m-2-20a7 7 0 0 0-4 12.75c.6.4 1 1.05 1 1.75h6c0-.7.4-1.35 1-1.75A7 7 0 0 0 12 2Z"/></symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9m-5 8V5m-5 12v-5"/></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8L6.3 12l1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8H14l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.2a7 7 0 0 1-.1 1.8Z"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M20 16.2A4.5 4.5 0 0 0 18 7.5a6 6 0 0 0-11.6 1.8A4 4 0 0 0 7 17h12"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    </svg>
+
+    <header class="topbar">
+      <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Toggle navigation">
+        <svg><use href="#icon-menu"></use></svg>
+      </button>
+      <a class="brand" href="#" data-view-link="overview" aria-label="Fog Mode overview">
+        <span class="brand-symbol">FM<span></span></span>
+        <span class="brand-copy">
+          <strong>FOG MODE</strong>
+          <small>RAILWAY OPERATIONS INTELLIGENCE</small>
+        </span>
+      </a>
+      <div class="topbar-status">
+        <span class="system-live"><i></i><b id="system-status">SYSTEM ONLINE</b></span>
+        <span class="topbar-divider"></span>
+        <span class="weather-readout"><svg><use href="#icon-cloud"></use></svg><b id="weather-status">SIMULATED CONDITIONS</b></span>
+        <span class="topbar-divider"></span>
+        <span class="mode-readout"><i></i><b id="connection-mode">LOCAL MODE</b></span>
+      </div>
+      <div class="topbar-right">
+        <div class="clock-readout"><svg><use href="#icon-clock"></use></svg><time id="live-date">---</time><span>·</span><time id="live-clock">--:--:--</time></div>
+        <button id="notification-button" class="icon-button notification-button" type="button" aria-label="Open alerts">
+          <svg><use href="#icon-bell"></use></svg><span id="notification-dot" class="notification-dot" hidden></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-label">OPERATIONS</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="overview"><svg><use href="#icon-grid"></use></svg><span>Overview</span></button>
+          <button class="nav-link" data-view="monitoring"><svg><use href="#icon-train"></use></svg><span>Live Train Monitoring</span></button>
+          <button class="nav-link" data-view="map"><svg><use href="#icon-map"></use></svg><span>Network Map</span></button>
+          <button class="nav-link" data-view="twin"><svg><use href="#icon-map"></use></svg><span>Digital Twin</span></button>
+          <button class="nav-link" data-view="risk"><svg><use href="#icon-shield"></use></svg><span>Risk Intelligence</span></button>
+          <button class="nav-link" data-view="scenario"><svg><use href="#icon-sliders"></use></svg><span>Scenario Simulator</span></button>
+          <button class="nav-link" data-view="decisions"><svg><use href="#icon-lightbulb"></use></svg><span>Decision Centre</span></button>
+          <button class="nav-link" data-view="alerts"><svg><use href="#icon-bell"></use></svg><span>Alerts &amp; Incidents</span><span id="nav-alert-count" class="nav-count">0</span></button>
+          <button class="nav-link" data-view="analytics"><svg><use href="#icon-chart"></use></svg><span>Analytics</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-label">SYSTEM</div>
+          <button class="nav-link" data-view="settings"><svg><use href="#icon-settings"></use></svg><span>System Settings</span></button>
+          <div class="sidebar-mode"><span class="mode-pip"></span><span><b>LOCAL SIMULATION</b><small>No railway connection</small></span></div>
+          <p>DEMO ENVIRONMENT · v1.0</p>
+        </div>
+      </aside>
+
+      <main id="main-content" class="main-content">
+        <div id="api-error" class="api-error" role="alert" hidden></div>
+
+        <section class="view active" id="view-overview" data-page="overview">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">NETWORK CONTROL / OVERVIEW</p>
+              <h1>Operations overview</h1>
+              <p class="page-subtitle">A simulated snapshot of rail movements and environmental risk.</p>
+            </div>
+            <div class="heading-actions">
+              <span class="data-stamp"><i></i> SIMULATED DATA</span>
+              <button id="refresh-button" class="button button-primary" type="button"><span>↻</span> Refresh network</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-top"><span>ACTIVE TRAINS</span><svg><use href="#icon-train"></use></svg></div><strong id="kpi-active">—</strong><small>Currently tracked</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>SAFE</span><span class="kpi-dot green"></span></div><strong id="kpi-safe">—</strong><small>Risk score 0–29</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>AT RISK</span><span class="kpi-dot amber"></span></div><strong id="kpi-at-risk">—</strong><small>Tight + at-risk status</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>CRITICAL</span><span class="kpi-dot red"></span></div><strong id="kpi-critical">—</strong><small>Operator review advised</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>AVG. DELAY</span><svg><use href="#icon-clock"></use></svg></div><strong id="kpi-delay">—</strong><small>Minutes across network</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>LOWEST VISIBILITY</span><svg><use href="#icon-cloud"></use></svg></div><strong id="kpi-visibility">—</strong><small>Metres · simulated</small></article>
+          </div>
+
+          <div class="content-grid overview-grid">
+            <section class="panel train-table-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">NETWORK / MOVEMENTS</p><h2>Live train monitoring</h2></div>
+                <button class="text-button" data-view-link="monitoring" type="button">View all <svg><use href="#icon-arrow"></use></svg></button>
+              </div>
+              <div class="table-toolbar">
+                <label class="search-box"><svg><use href="#icon-search"></use></svg><input id="overview-search" type="search" placeholder="Search train or route" autocomplete="off"></label>
+                <select id="overview-status-filter" aria-label="Filter trains by risk status">
+                  <option value="ALL">All statuses</option><option>SAFE</option><option>TIGHT</option><option>AT RISK</option><option>CRITICAL</option>
+                </select>
+                <select id="overview-sort" aria-label="Sort trains"><option value="risk">Sort: Risk score</option><option value="delay">Sort: Delay</option></select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>TRAIN / ROUTE</th><th>ARRIVAL</th><th>SPEED</th><th>VISIBILITY</th><th>DELAY</th><th><button class="sort-button" data-sort="risk">RISK <span>↕</span></button></th><th>STATUS</th><th></th></tr></thead>
+                  <tbody id="overview-train-rows"><tr><td colspan="8" class="table-empty">Waiting for network data…</td></tr></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel network-risk-panel">
+              <div class="panel-heading"><div><p class="eyebrow">RISK INTELLIGENCE</p><h2>Network risk profile</h2></div><button class="icon-button small-icon-button" data-view-link="risk" type="button" aria-label="Open risk intelligence"><svg><use href="#icon-arrow"></use></svg></button></div>
+              <div class="network-score-row"><div class="network-score"><strong id="network-risk-score">—</strong><span>/ 100 NETWORK RISK</span></div><span id="network-risk-label" class="risk-pill">—</span></div>
+              <div class="risk-meter"><span id="network-risk-meter"></span></div>
+              <canvas id="overview-risk-chart" class="chart-canvas" height="165" aria-label="Train risk distribution chart"></canvas>
+              <div id="overview-risk-legend" class="chart-legend"></div>
+            </section>
+          </div>
+
+          <div class="content-grid lower-grid">
+            <section class="panel environment-panel">
+              <div class="panel-heading"><div><p class="eyebrow">SCENARIO OVERVIEW</p><h2>Environmental conditions</h2></div><span class="data-stamp compact">SIMULATED</span></div>
+              <div class="environment-metrics">
+                <div><span>FOG INTENSITY</span><strong id="environment-fog">—</strong><div class="mini-meter"><i id="fog-meter"></i></div></div>
+                <div><span>WEATHER SEVERITY</span><strong id="environment-weather">—</strong></div>
+                <div><span>TRACK CONDITIONS</span><strong id="environment-track">—</strong></div>
+                <div><span>OPERATIONAL CAPACITY</span><strong id="environment-capacity">—</strong></div>
+              </div>
+              <button class="button button-secondary scenario-link" data-view-link="scenario" type="button">Open scenario simulator <svg><use href="#icon-arrow"></use></svg></button>
+            </section>
+            <section class="panel alert-panel">
+              <div class="panel-heading"><div><p class="eyebrow">PRIORITY QUEUE</p><h2>Live alerts</h2></div><button class="text-button" data-view-link="alerts" type="button">History <svg><use href="#icon-arrow"></use></svg></button></div>
+              <div id="overview-alerts" class="alert-list compact-alert-list"><p class="muted-copy">Loading alert feed…</p></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-monitoring" data-page="monitoring">
+          <div class="page-heading">
+            <div><p class="eyebrow">NETWORK CONTROL / TRAINS</p><h1>Live train monitoring</h1><p class="page-subtitle">Search, filter, sort, and inspect the simulated train roster.</p></div>
+            <span class="data-stamp"><i></i> SIMULATED DATA</span>
+          </div>
+          <section class="panel full-table-panel">
+            <div class="table-toolbar">
+              <label class="search-box"><svg><use href="#icon-search"></use></svg><input id="monitor-search" type="search" placeholder="Search train, name, or route" autocomplete="off"></label>
+              <select id="monitor-status-filter" aria-label="Filter trains by status"><option value="ALL">All statuses</option><option>SAFE</option><option>TIGHT</option><option>AT RISK</option><option>CRITICAL</option></select>
+              <select id="monitor-sort" aria-label="Sort trains"><option value="risk">Sort: Risk score</option><option value="delay">Sort: Delay</option></select>
+              <span id="train-result-count" class="result-count">— trains</span>
+            </div>
+            <div class="table-wrap">
+              <table class="monitor-table">
+                <thead><tr><th>TRAIN ID / NAME</th><th>ROUTE</th><th>SCHEDULED</th><th>EST. ARRIVAL</th><th>SPEED</th><th>VISIBILITY</th><th>DELAY</th><th><button class="sort-button" data-sort="risk">RISK SCORE <span>↕</span></button></th><th>STATUS</th><th></th></tr></thead>
+                <tbody id="monitor-train-rows"><tr><td colspan="10" class="table-empty">Waiting for network data…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section id="train-detail" class="panel detail-panel" hidden></section>
+        </section>
+
+        <section class="view" id="view-map" data-page="map">
+          <div class="page-heading">
+            <div><p class="eyebrow">NETWORK CONTROL / TRAIN LOCATIONS</p><h1>Network map</h1><p class="page-subtitle">Select a simulated train to highlight its route and current station.</p></div>
+            <div class="heading-actions"><span class="data-stamp"><i></i> SCHEMATIC SIMULATION</span><button id="map-refresh" class="button button-primary" type="button"><span>↻</span> Refresh positions</button></div>
+          </div>
+          <div class="map-toolbar panel">
+            <label for="map-train-select"><span>TRACK A TRAIN</span><select id="map-train-select"><option value="ALL">All network trains</option></select></label>
+            <div class="map-toolbar-status"><i></i><span id="map-update-status">Awaiting simulated train positions</span></div>
+            <span class="map-disclaimer">Illustrative network · not geographic or live tracking</span>
+          </div>
+          <div class="map-layout">
+            <section class="panel map-panel">
+              <div class="map-panel-heading"><div><p class="eyebrow">RAIL NETWORK</p><h2 id="map-title">All simulated routes</h2></div><span class="map-coordinate-note">SCHEMATIC VIEW</span></div>
+              <div class="map-viewport">
+                <svg id="network-map" class="network-map" viewBox="0 0 1000 800" role="img" aria-label="Schematic map of simulated train routes"></svg>
+                <div class="map-zoom-controls"><button type="button" data-map-zoom="in" aria-label="Zoom in">+</button><button type="button" data-map-zoom="out" aria-label="Zoom out">−</button></div>
+                <span class="map-scale-label">SCHEMATIC · NOT TO SCALE</span>
+              </div>
+              <div class="map-legend">
+                <span><i class="legend-dot safe"></i> SAFE</span><span><i class="legend-dot tight"></i> TIGHT</span><span><i class="legend-dot at-risk"></i> AT RISK</span><span><i class="legend-dot critical"></i> CRITICAL</span><span class="legend-hint">Select a train marker or roster row for details</span>
+              </div>
+            </section>
+            <aside class="map-sidebar">
+              <section id="map-selected-card" class="panel map-selected-card"><p class="eyebrow">SELECTED TRAIN</p><div class="map-selection-placeholder">Choose a train from the selector or map to inspect its simulated position.</div></section>
+              <section class="panel map-roster-panel"><div class="map-panel-heading"><div><p class="eyebrow">CURRENT SAMPLE</p><h2>Train positions</h2></div><span id="map-train-count" class="result-count">—</span></div><div id="map-train-list" class="map-train-list"><p class="muted-copy">Loading train positions…</p></div></section>
+            </aside>
+          </div>
+          <p class="map-footnote">Train positions are generated for this demo from simulated station stops. The drawing is an abstract schematic and does not represent real coordinates, railway infrastructure, or live train telemetry.</p>
+        </section>
+
+        <section class="view" id="view-twin" data-page="twin">
+          <div class="page-heading">
+            <div><p class="eyebrow">NETWORK CONTROL / DIGITAL TWIN</p><h1>Railway digital twin</h1><p class="page-subtitle">A deterministic, local simulation of trains moving through a fictional demonstration network.</p></div>
+            <span class="data-stamp"><i></i> SIMULATED · NO LIVE CONNECTION</span>
+          </div>
+          <div id="twin-error" class="api-error twin-error" role="alert" hidden></div>
+          <div class="twin-kpis">
+            <article class="kpi-card"><div class="kpi-top"><span>NETWORK RISK</span></div><strong id="twin-network-risk">—</strong><small>Rule-based score / 100</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>NETWORK DELAY</span></div><strong id="twin-total-delay">—</strong><small>Simulated minutes</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>CONFLICTS</span></div><strong id="twin-conflicts">—</strong><small>Current detected conflicts</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>CRITICAL TRAINS</span></div><strong id="twin-critical">—</strong><small>Risk score 75 or higher</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>ACTIVE TRAINS</span></div><strong id="twin-active-trains">—</strong><small>Not yet arrived</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>COMPLETED TRAINS</span></div><strong id="twin-completed-trains">—</strong><small>Arrived in this simulation</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>DELAYED TRAINS</span></div><strong id="twin-delayed-trains">—</strong><small>Current delay above zero</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>ACTIVE ALERTS</span></div><strong id="twin-active-alerts">—</strong><small>Generated from simulated state</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>SIMULATION TIME</span></div><strong id="twin-time">—</strong><small id="twin-tick">Tick 0 · paused</small></article>
+          </div>
+          <section class="panel twin-control-panel">
+            <div class="panel-heading"><div><p class="eyebrow">SIMULATION CONTROLS</p><h2>Run a network scenario</h2></div><span id="twin-run-status" class="result-count">PAUSED</span></div>
+            <div class="twin-control-row">
+              <div class="twin-button-group">
+                <button id="twin-start" class="button button-primary" type="button">Start</button>
+                <button id="twin-pause" class="button button-secondary" type="button">Pause</button>
+                <button id="twin-resume" class="button button-secondary" type="button">Resume</button>
+                <button id="twin-reset" class="button button-quiet" type="button">Reset</button>
+              </div>
+              <label class="field-label twin-speed-control">SIMULATION SPEED<select id="twin-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="5">5×</option></select></label>
+              <label class="field-label twin-speed-control">ENVIRONMENT<select id="twin-environment"><option value="NORMAL">Normal / visibility recovery</option><option value="MODERATE_FOG">Moderate fog</option><option value="DENSE_FOG">Dense fog</option><option value="EXTREME_FOG">Extreme fog</option></select></label>
+              <button id="twin-inject-fog" class="button button-secondary" type="button">Apply environment event</button>
+            </div>
+            <div class="twin-control-row twin-event-controls">
+              <label class="field-label">TRAIN<select id="twin-delay-train"><option value="">Loading trains…</option></select></label>
+              <label class="field-label">DELAY (MINUTES)<input id="twin-delay-minutes" type="number" min="1" max="180" value="10"></label>
+              <button id="twin-inject-delay" class="button button-secondary" type="button">Inject train delay</button>
+              <span class="muted-copy">Environmental and delay events affect only this simulated twin.</span>
+            </div>
+          </section>
+          <div class="twin-main-grid">
+            <section class="panel twin-network-panel">
+              <div class="panel-heading"><div><p class="eyebrow">FICTIONAL DEMONSTRATION NETWORK</p><h2>Train movement schematic</h2></div><span id="twin-train-count" class="result-count">—</span></div>
+              <p class="muted-copy">Abstract route geometry. Section reservations and station platforms are exclusive within the simulation.</p>
+              <div class="twin-svg-wrap"><svg id="digital-twin-network" viewBox="0 0 1024 760" role="img" aria-label="Simulated railway network with moving train markers"></svg></div>
+              <div class="twin-map-legend"><span><i class="legend-station"></i> Station</span><span><i class="legend-train"></i> Moving train</span><span><i class="legend-occupied"></i> Occupied section</span></div>
+            </section>
+            <section class="panel twin-platform-panel">
+              <div class="panel-heading"><div><p class="eyebrow">RESOURCE OCCUPANCY</p><h2>Stations &amp; platforms</h2></div></div>
+              <div class="intelligence-table-wrap"><table class="intelligence-table"><thead><tr><th>STATION</th><th>OCCUPIED</th><th>PLATFORMS</th><th>TRAINS</th></tr></thead><tbody id="twin-platform-rows"><tr><td colspan="4" class="table-empty">Waiting for twin state…</td></tr></tbody></table></div>
+            </section>
+          </div>
+          <section class="panel twin-trains-panel">
+            <div class="panel-heading"><div><p class="eyebrow">TRAIN-LEVEL STATE</p><h2>Simulated train roster</h2></div><span class="data-stamp compact">RISK ENGINE CONNECTED</span></div>
+            <div class="intelligence-table-wrap"><table class="intelligence-table"><thead><tr><th>TRAIN</th><th>POSITION / ROUTE</th><th>SPEED / TARGET</th><th>ETA / DELAY</th><th>PLATFORM</th><th>RISK</th><th>STATUS</th></tr></thead><tbody id="twin-train-rows"><tr><td colspan="7" class="table-empty">Waiting for twin state…</td></tr></tbody></table></div>
+          </section>
+          <section class="panel twin-comparison-panel">
+            <div class="panel-heading"><div><p class="eyebrow">NETWORK OUTCOME COMPARISON</p><h2>Baseline, fog, and intervention estimate</h2></div><button id="twin-compare-recommendations" class="button button-secondary" type="button">Simulate feasible recommendations</button></div>
+            <p class="muted-copy">Baseline and fog values are observed simulated snapshots. Intervention values are a counterfactual on a copy; they never change live twin state.</p>
+            <div id="twin-comparison-cards" class="twin-comparison-grid"><p class="muted-copy">Comparison metrics appear when the twin starts and environmental conditions change.</p></div>
+            <div class="twin-projection-panel">
+              <div class="panel-heading"><div><p class="eyebrow">RULE-BASED PROJECTION</p><h3>Risk under future visibility conditions</h3></div><span class="data-stamp compact">NOT MACHINE LEARNING</span></div>
+              <p class="muted-copy">Uses the existing risk and conflict engines with fixed visibility assumptions. Not a real-world safety forecast.</p>
+              <div class="intelligence-table-wrap"><table class="intelligence-table"><thead><tr><th>SCENARIO</th><th>VISIBILITY</th><th>NETWORK RISK</th><th>AVERAGE RISK</th><th>CONFLICTS</th></tr></thead><tbody id="twin-projection-rows"><tr><td colspan="5" class="table-empty">Waiting for projection results…</td></tr></tbody></table></div>
+            </div>
+          </section>
+          <section class="panel twin-timeline-panel">
+            <div class="panel-heading"><div><p class="eyebrow">EVENT STREAM</p><h2>Simulation timeline</h2></div><span id="twin-event-count" class="result-count">0 events</span></div>
+            <div id="twin-timeline" class="twin-timeline"><p class="muted-copy">Start the simulation to generate events.</p></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-risk" data-page="risk">
+          <div class="page-heading"><div><p class="eyebrow">NETWORK CONTROL / RISK MODEL</p><h1>Risk intelligence</h1><p class="page-subtitle">Deterministic weighted risk scoring with a visible factor breakdown.</p></div><span class="data-stamp"><i></i> RULE-BASED MODEL</span></div>
+          <div class="risk-summary-grid">
+            <section class="panel risk-score-large"><p class="eyebrow">NETWORK-WIDE RISK</p><div class="large-score-row"><strong id="risk-page-score">—</strong><span>/ 100</span><span id="risk-page-status" class="risk-pill">—</span></div><div class="risk-meter"><span id="risk-page-meter"></span></div><p class="muted-copy">Classification bands: SAFE 0–29 · TIGHT 30–49 · AT RISK 50–74 · CRITICAL 75–100</p></section>
+            <section class="panel breakdown-panel"><div class="panel-heading"><div><p class="eyebrow">LEAD RISK CONTRIBUTIONS</p><h2 id="breakdown-train-title">Factor breakdown</h2></div></div><div id="risk-breakdown" class="factor-list"></div></section>
+          </div>
+          <div class="chart-grid">
+            <section class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">STATUS MIX</p><h2>Risk category breakdown</h2></div></div><canvas id="risk-distribution-chart" class="chart-canvas" height="235"></canvas><div id="risk-page-legend" class="chart-legend"></div></section>
+            <section class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">VISIBILITY / EXPOSURE</p><h2>Visibility versus risk</h2></div></div><canvas id="visibility-chart" class="chart-canvas" height="235"></canvas></section>
+          </div>
+          <section class="network-intelligence-section">
+            <div class="intelligence-heading"><div><p class="eyebrow">NETWORK-WIDE ANALYSIS</p><h2>Railway network intelligence</h2><p class="muted-copy">Deterministic analysis of this simulated train snapshot. All interventions are advisory and require operator review.</p></div><span class="data-stamp compact">RULE-BASED · SIMULATED</span></div>
+            <div class="intelligence-grid">
+              <section class="panel intelligence-panel intelligence-wide">
+                <div class="panel-heading"><div><p class="eyebrow">RESOURCE / SCHEDULE MONITOR</p><h3>Detected conflicts</h3></div><span id="conflict-count" class="result-count">—</span></div>
+                <div class="intelligence-table-wrap"><table class="intelligence-table"><thead><tr><th>SEVERITY / TYPE</th><th>TRAINS</th><th>SCHEDULED WINDOW</th><th>ESTIMATED IMPACT</th><th>SUGGESTED RESOLUTION</th></tr></thead><tbody id="network-conflict-rows"><tr><td colspan="5" class="table-empty">Waiting for analysis…</td></tr></tbody></table></div>
+              </section>
+              <section class="panel intelligence-panel">
+                <div class="panel-heading"><div><p class="eyebrow">CONFLICT HOTSPOTS</p><h3>Conflict heatmap</h3></div></div>
+                <div class="intelligence-table-wrap"><table class="intelligence-table"><thead><tr><th>STATION / AREA</th><th>CATEGORY</th><th>COUNT</th><th>TRAINS</th></tr></thead><tbody id="conflict-heatmap-rows"><tr><td colspan="4" class="table-empty">No conflicts detected.</td></tr></tbody></table></div>
+              </section>
+              <section class="panel intelligence-panel intelligence-wide">
+                <div class="panel-heading"><div><p class="eyebrow">TRAIN-LEVEL CONTRIBUTIONS</p><h3>Risk breakdown by train</h3></div></div>
+                <div class="intelligence-table-wrap"><table class="intelligence-table"><thead><tr><th>TRAIN</th><th>RISK / STATUS</th><th>TOP CONTRIBUTING FACTORS</th><th>SAFETY RECOMMENDATION</th></tr></thead><tbody id="train-risk-breakdown-rows"><tr><td colspan="4" class="table-empty">Waiting for train assessments…</td></tr></tbody></table></div>
+              </section>
+              <section class="panel intelligence-panel">
+                <div class="panel-heading"><div><p class="eyebrow">ARRIVAL CAPACITY</p><h3>Platform utilization</h3></div><small class="muted-copy">Assumed capacity: 8 platforms / station</small></div>
+                <div class="intelligence-table-wrap"><table class="intelligence-table"><thead><tr><th>STATION</th><th>ARRIVALS</th><th>PEAK CONCURRENT</th><th>UTILIZATION</th></tr></thead><tbody id="platform-utilization-rows"><tr><td colspan="4" class="table-empty">No arrival windows available.</td></tr></tbody></table></div>
+              </section>
+              <section class="panel intelligence-panel intelligence-wide">
+                <div class="panel-heading"><div><p class="eyebrow">SCHEDULE EFFECTS</p><h3>Delay propagation</h3></div></div>
+                <div class="intelligence-table-wrap"><table class="intelligence-table"><thead><tr><th>DELAYED TRAIN</th><th>AFFECTED TRAIN</th><th>SHARED RESOURCE</th><th>ESTIMATED IMPACT</th></tr></thead><tbody id="delay-propagation-rows"><tr><td colspan="4" class="table-empty">No delay propagation detected.</td></tr></tbody></table></div>
+              </section>
+              <section class="panel intelligence-panel intelligence-wide">
+                <div class="panel-heading"><div><p class="eyebrow">CONDITION COMPARISON</p><h3>Rule-based risk projections</h3></div><span class="data-stamp compact">NOT MACHINE LEARNING</span></div>
+                <p id="projection-disclaimer" class="intelligence-disclaimer">Projection assumptions load with the network snapshot.</p>
+                <div class="intelligence-table-wrap"><table class="intelligence-table projection-table"><thead><tr><th>TRAIN</th><th>CURRENT</th><th>MODERATE FOG</th><th>DENSE FOG</th><th>EXTREME FOG</th></tr></thead><tbody id="risk-projection-rows"><tr><td colspan="5" class="table-empty">Waiting for projections…</td></tr></tbody></table></div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-scenario" data-page="scenario">
+          <div class="page-heading"><div><p class="eyebrow">NETWORK CONTROL / WHAT-IF ANALYSIS</p><h1>Scenario simulator</h1><p class="page-subtitle">Explore temporary operating conditions without changing the train feed.</p></div><span class="data-stamp"><i></i> SANDBOXED SIMULATION</span></div>
+          <div class="scenario-layout">
+            <section class="panel scenario-controls">
+              <div class="panel-heading"><div><p class="eyebrow">SCENARIO INPUTS</p><h2>Configure conditions</h2></div></div>
+              <label class="field-label">PREDEFINED SCENARIO<select id="scenario-preset"><option value="custom">Custom scenario</option><option value="normal">Normal Conditions</option><option value="moderate">Moderate Fog</option><option value="dense">Dense Fog</option><option value="extreme">Extreme Fog</option><option value="delay">Sudden Train Delay</option><option value="platform">Platform Unavailability</option></select></label>
+              <div class="slider-field"><label for="fog-intensity">Fog intensity <output id="fog-intensity-value">40%</output></label><input id="fog-intensity" type="range" min="0" max="100" value="40"><div class="range-ends"><span>Clear</span><span>Dense</span></div></div>
+              <div class="slider-field"><label for="scenario-visibility">Visibility distance <output id="scenario-visibility-value">500 m</output></label><input id="scenario-visibility" type="range" min="50" max="2000" step="10" value="500"><div class="range-ends"><span>50 m</span><span>2,000 m</span></div></div>
+              <div class="slider-field"><label for="scenario-speed">Train speed <output id="scenario-speed-value">55 km/h</output></label><input id="scenario-speed" type="range" min="0" max="150" step="5" value="55"><div class="range-ends"><span>Stopped</span><span>150 km/h</span></div></div>
+              <div class="slider-field"><label for="scenario-delay">Additional train delay <output id="scenario-delay-value">5 min</output></label><input id="scenario-delay" type="range" min="0" max="180" step="5" value="5"><div class="range-ends"><span>No added delay</span><span>180 min added</span></div></div>
+              <div class="scenario-selects">
+                <label class="field-label">DELAY TARGET TRAIN<select id="scenario-delay-train"><option value="">All trains</option></select></label>
+                <label class="field-label">HIGH-PRIORITY TRAIN<select id="scenario-priority-train"><option value="">No priority selected</option></select></label>
+                <label class="field-label">WEATHER<select id="scenario-weather"><option value="CLEAR">Clear</option><option value="MIST" selected>Mist</option><option value="FOGGY">Foggy</option><option value="HEAVY_FOG">Heavy fog</option><option value="RAIN">Rain</option></select></label>
+                <label class="field-label">TRACK CONDITION<select id="scenario-track"><option value="NORMAL" selected>Normal</option><option value="DAMP">Damp</option><option value="RESTRICTED">Restricted</option></select></label>
+              </div>
+              <label class="platform-toggle"><input id="scenario-platform" type="checkbox" checked><span class="toggle-mark"></span><span>Platform available</span></label>
+              <div class="scenario-actions"><button id="run-scenario" class="button button-primary" type="button">Run simulation <svg><use href="#icon-arrow"></use></svg></button><button id="reset-scenario" class="button button-quiet" type="button">Reset simulation</button></div>
+              <p class="muted-copy">Results are simulated only and will not persistently overwrite operational data.</p>
+            </section>
+            <section class="panel scenario-results">
+              <div class="panel-heading"><div><p class="eyebrow">NETWORK IMPACT</p><h2>Before vs. after</h2></div><span id="scenario-result-label" class="result-count">AWAITING SIMULATION</span></div>
+              <div id="scenario-placeholder" class="scenario-placeholder"><span class="placeholder-icon"><svg><use href="#icon-sliders"></use></svg></span><strong>Configure a scenario to begin</strong><p>Choose a preset or adjust the conditions, then run the simulation to compare network impact.</p></div>
+              <div id="scenario-comparison" hidden>
+                <div class="comparison-grid"><div class="comparison-card"><span>BASELINE NETWORK RISK</span><strong id="scenario-before-risk">—</strong><small id="scenario-before-counts">—</small></div><div class="comparison-arrow"><svg><use href="#icon-arrow"></use></svg></div><div class="comparison-card after-card"><span>SIMULATED NETWORK RISK</span><strong id="scenario-after-risk">—</strong><small id="scenario-after-counts">—</small></div></div>
+                <div class="scenario-delta"><span>ESTIMATED TOTAL DELAY CHANGE</span><strong id="scenario-delay-change">—</strong><span id="scenario-train-count">—</span></div>
+                <p id="scenario-impact-detail" class="scenario-impact-detail"></p>
+                <div id="scenario-train-results" class="scenario-train-results"></div>
+                <section class="scenario-recommendations"><h3>Advisory intervention candidates</h3><div id="scenario-recommendation-list"></div></section>
+                <p id="scenario-notice" class="muted-copy"></p>
+              </div>
+            </section>
+          </div>
+          <section class="panel scenario-history-panel" aria-live="polite">
+            <div class="panel-heading"><div><p class="eyebrow">SAVED COMPARISONS</p><h2>Scenario history</h2></div><span id="scenario-history-count" class="result-count">—</span></div>
+            <p id="scenario-history-status" class="muted-copy">Scenario history loads when this view opens.</p>
+            <div id="scenario-history-list" class="scenario-history-list"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-decisions" data-page="decisions">
+          <div class="page-heading"><div><p class="eyebrow">NETWORK CONTROL / OPERATIONS</p><h1>Decision centre</h1><p class="page-subtitle">Rule-based options for trains with elevated simulated risk.</p></div><span class="data-stamp"><i></i> SUGGESTIONS ONLY</span></div>
+          <div class="notice-banner"><svg><use href="#icon-lightbulb"></use></svg><p><strong>No action is executed by this dashboard.</strong> Recommendations and after-action scores are estimates for operator review.</p></div>
+          <div id="recommendation-list" class="recommendation-list"><div class="panel empty-state">Loading recommendations…</div></div>
+        </section>
+
+        <section class="view" id="view-alerts" data-page="alerts">
+          <div class="page-heading"><div><p class="eyebrow">NETWORK CONTROL / INCIDENTS</p><h1>Alerts &amp; incidents</h1><p class="page-subtitle">Active alerts and locally persisted event history.</p></div><span class="data-stamp"><i></i> LOCAL HISTORY</span></div>
+          <section class="panel alerts-page-panel">
+            <div class="table-toolbar"><select id="alert-severity-filter" aria-label="Filter alerts by severity"><option value="ALL">All severities</option><option>CRITICAL</option><option>HIGH</option><option>WARNING</option><option>INFO</option></select><label class="checkbox-filter"><input id="alert-active-filter" type="checkbox"><span>Active only</span></label><span id="alert-history-count" class="result-count">— events</span></div>
+            <div id="alerts-page-list" class="alert-history-list"><p class="muted-copy">Loading alert history…</p></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-analytics" data-page="analytics">
+          <div class="page-heading"><div><p class="eyebrow">NETWORK CONTROL / TRENDS</p><h1>Analytics</h1><p class="page-subtitle">Snapshot analytics from the current simulated network sample.</p></div><span class="data-stamp"><i></i> SIMULATED SAMPLE</span></div>
+          <div class="chart-grid analytics-charts">
+            <section class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">DISTRIBUTION</p><h2>Train risk categories</h2></div></div><canvas id="analytics-risk-chart" class="chart-canvas" height="235"></canvas><div id="analytics-risk-legend" class="chart-legend"></div></section>
+            <section class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">OPERATIONS</p><h2>Delay by train</h2></div></div><canvas id="delay-chart" class="chart-canvas" height="235"></canvas></section>
+            <section class="panel chart-panel wide-chart"><div class="panel-heading"><div><p class="eyebrow">ENVIRONMENT</p><h2>Visibility / risk relationship</h2></div></div><canvas id="analytics-visibility-chart" class="chart-canvas" height="235"></canvas></section>
+            <section class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">SYNTHETIC DEMO TREND</p><h2>Average delay over time</h2></div></div><canvas id="delay-trend-chart" class="chart-canvas" height="235"></canvas><p class="chart-footnote">Generated demonstration series, not recorded historical data.</p></section>
+            <section class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">INCIDENTS</p><h2>Stored alert history frequency</h2></div></div><div id="alert-analytics" class="alert-analytics"></div></section>
+          </div>
+          <p class="analytics-footnote">All values are generated for demonstration and are not historical railway records.</p>
+        </section>
+
+        <section class="view" id="view-settings" data-page="settings">
+          <div class="page-heading"><div><p class="eyebrow">SYSTEM / CONFIGURATION</p><h1>System settings</h1><p class="page-subtitle">Local connection status and current risk model configuration.</p></div></div>
+          <div class="settings-grid">
+            <section class="panel settings-card"><p class="eyebrow">SERVICE MODE</p><h2>Storage and connectivity</h2><p class="muted-copy">Status reflects the configured storage provider and successful backend operations.</p><div class="settings-status-row"><span><i class="mode-pip"></i><b id="settings-storage-mode">LOCAL MODE</b></span><b id="settings-api-status">API status: checking…</b></div><div class="settings-status-row"><span>AWS status</span><b id="settings-aws-status" class="not-connected">NOT CONFIGURED</b></div><p id="settings-mode-note" class="settings-note">No AWS account, credentials, or cloud resource is configured or implied.</p></section>
+            <section class="panel settings-card"><p class="eyebrow">WEIGHTED RISK MODEL</p><h2>Factor weights</h2><p class="muted-copy">Centralized in the backend scoring engine. Contributions are calculated server-side.</p><div id="weight-settings" class="weight-settings"></div></section>
+            <section class="panel settings-card"><p class="eyebrow">API CONFIGURATION</p><h2>Backend endpoint</h2><code id="api-url-display">http://127.0.0.1:8000</code><p class="muted-copy">The frontend reads the dashboard from <code>/dashboard-data</code>. Set <code>window.FOG_MODE_API_URL</code> in the page to override the local base URL.</p></section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="loading-overlay" class="loading-overlay" role="status"><span class="spinner"></span><span>Connecting to local simulator…</span></div>
+    <footer class="app-footer"><span>FOG MODE <b>·</b> SIMULATION ONLY</span><span id="footer-updated">No live railway or weather data</span></footer>
+  </body>
+</html>
